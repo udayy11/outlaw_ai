@@ -3105,5 +3105,2343 @@
       "Step 5: Agent 4 recommended action: RESTART_INSTANCE (Approval: PENDING)",
       "Approved and executed by Operator (Simulation Lab UI): Status SUCCESS"
     ]
+  },
+  "INC-0CA57D51": {
+    "incident_id": "INC-0CA57D51",
+    "created_at": "2026-11-28T11:27:33.993230",
+    "status": "VERIFIED",
+    "telemetry": {
+      "timestamp": "2026-11-28T11:27:33.879247",
+      "service_id": "SVC-02-ORDER",
+      "cpu_utilization": 84.0,
+      "ram_utilization": 94.2,
+      "disk_utilization": 72.0,
+      "api_latency_ms": 1950.0,
+      "network_latency_ms": 450.0,
+      "packet_loss_pct": 18.4,
+      "db_connections": 78,
+      "db_pool_utilization": 92.0,
+      "requests_per_minute": 1800.0,
+      "error_rate_pct": 41.2
+    },
+    "prediction": {
+      "agent_id": "agent-1-predictive-failure",
+      "agent_version": "2.4.0",
+      "execution_id": "EXEC-dc419330",
+      "timestamp": "2026-11-28T11:27:33.987979",
+      "service_id": "SVC-02-ORDER",
+      "risk_level": "CRITICAL",
+      "risk_score": 69.71,
+      "is_anomaly": true,
+      "anomaly_score": -0.2196,
+      "failure_imminent_30m": true,
+      "confidence": 0.8589,
+      "contributing_features": {
+        "api_latency_ms": 141.96,
+        "latency_error_ratio": 108.08,
+        "api_latency_ms_diff": 47.81,
+        "network_latency_ms": 38.88,
+        "requests_per_minute": 18.54
+      },
+      "prediction_summary": "Failure risk evaluated as CRITICAL (Score: 69.71/100). Anomaly Detector: FLAGGED. Leading signals: api_latency_ms, latency_error_ratio, api_latency_ms_diff, network_latency_ms, requests_per_minute.",
+      "supported_horizon": "30-minute advance forecast window based on sustained telemetry trends"
+    },
+    "diagnosis": {
+      "agent_id": "agent-2-root-cause",
+      "agent_version": "2.4.0",
+      "execution_id": "EXEC-dc419330",
+      "timestamp": "2026-11-28T11:27:33.993230",
+      "incident_id": "INC-0CA57D51",
+      "service_id": "SVC-02-ORDER",
+      "probable_root_cause": "Inter-pod network ingress packet drop caused by misconfigured security group routing rule.",
+      "confidence_score": 44.6,
+      "uncertainty_score": 55.4,
+      "ranked_candidate_causes": [
+        {
+          "rank": 1,
+          "candidate_cause": "Inter-pod network ingress packet drop caused by misconfigured security group routing rule.",
+          "category": "NETWORK_TIMEOUT",
+          "confidence_score": 24.6,
+          "historical_reference_id": "INC-006"
+        },
+        {
+          "rank": 2,
+          "candidate_cause": "External payment gateway endpoint latency timeout and connection pool exhaustion.",
+          "category": "HIGH_API_LATENCY",
+          "confidence_score": 21.4,
+          "historical_reference_id": "INC-001"
+        },
+        {
+          "rank": 3,
+          "candidate_cause": "Flash campaign traffic surge exceeding provisioned ingress connection limits.",
+          "category": "SUDDEN_TRAFFIC_SPIKE",
+          "confidence_score": 20.9,
+          "historical_reference_id": "INC-007"
+        },
+        {
+          "rank": 4,
+          "candidate_cause": "Uncaught JSON parsing exception in webhook deserializer following upstream schema update.",
+          "category": "HTTP_500_ERROR_SPIKE",
+          "confidence_score": 19.5,
+          "historical_reference_id": "INC-002"
+        },
+        {
+          "rank": 5,
+          "candidate_cause": "Stale event listener accumulation in websocket dispatch channel preventing socket release.",
+          "category": "MEMORY_LEAK_OOM",
+          "confidence_score": 19.4,
+          "historical_reference_id": "INC-005"
+        }
+      ],
+      "historical_matches": [
+        {
+          "incident_id": "INC-006",
+          "similarity_score": 0.2463,
+          "failure_category": "NETWORK_TIMEOUT",
+          "verified_root_cause": "Inter-pod network ingress packet drop caused by misconfigured security group routing rule.",
+          "recovery_outcome": "RECOVERED_ENDPOINT_SWITCH"
+        },
+        {
+          "incident_id": "INC-001",
+          "similarity_score": 0.2143,
+          "failure_category": "HIGH_API_LATENCY",
+          "verified_root_cause": "External payment gateway endpoint latency timeout and connection pool exhaustion.",
+          "recovery_outcome": "RECOVERED_CIRCUIT_BREAKER"
+        },
+        {
+          "incident_id": "INC-007",
+          "similarity_score": 0.2086,
+          "failure_category": "SUDDEN_TRAFFIC_SPIKE",
+          "verified_root_cause": "Flash campaign traffic surge exceeding provisioned ingress connection limits.",
+          "recovery_outcome": "RECOVERED_SCALE_REPLICAS"
+        },
+        {
+          "incident_id": "INC-002",
+          "similarity_score": 0.1948,
+          "failure_category": "HTTP_500_ERROR_SPIKE",
+          "verified_root_cause": "Uncaught JSON parsing exception in webhook deserializer following upstream schema update.",
+          "recovery_outcome": "RECOVERED_ROLLBACK"
+        },
+        {
+          "incident_id": "INC-005",
+          "similarity_score": 0.1937,
+          "failure_category": "MEMORY_LEAK_OOM",
+          "verified_root_cause": "Stale event listener accumulation in websocket dispatch channel preventing socket release.",
+          "recovery_outcome": "RECOVERED_RECYCLE_CONNECTIONS"
+        }
+      ],
+      "telemetry_evidence": [
+        "CPU utilization sustained at 84.0% indicates compute saturation.",
+        "API response latency elevated to 1950ms (threshold: 400ms).",
+        "HTTP 5xx error rate spiked to 41.2%.",
+        "Database connection pool saturated at 92.0%.",
+        "Resident memory working set saturated at 94.2%."
+      ],
+      "contradictory_evidence": [],
+      "investigation_recommendations": [
+        "Cross-reference telemetry against historical incident INC-006.",
+        "Check socket hold-time and thread state on target SVC-02-ORDER.",
+        "Evaluate candidate recovery policy before executing disruptive mutations."
+      ]
+    },
+    "impact": {
+      "agent_id": "agent-3-dependency-intelligence",
+      "agent_version": "2.4.0",
+      "execution_id": "EXEC-dc419330",
+      "timestamp": "2026-11-28T11:27:33.993230",
+      "root_service_id": "SVC-02-ORDER",
+      "blast_radius_index": 52.2,
+      "directly_affected_services": [
+        "SVC-05-NOTIFICATION"
+      ],
+      "indirectly_affected_services": [],
+      "cascading_failure_paths": [
+        [
+          "SVC-05-NOTIFICATION",
+          "SVC-02-ORDER"
+        ]
+      ],
+      "has_circular_dependencies": false,
+      "service_centrality_ranks": {
+        "SVC-01-USER": 0.2053,
+        "SVC-02-ORDER": 0.2492,
+        "SVC-03-INVENTORY": 0.2053,
+        "SVC-04-PAYMENT": 0.2053,
+        "SVC-05-NOTIFICATION": 0.1347
+      },
+      "proposed_recovery_ordering": [
+        "SVC-02-ORDER",
+        "SVC-05-NOTIFICATION"
+      ],
+      "graph_metrics": {
+        "total_nodes": 5,
+        "total_edges": 4,
+        "in_degree": 1,
+        "out_degree": 3,
+        "betweenness": 0.25
+      }
+    },
+    "recovery_plan": {
+      "agent_id": "agent-4-autonomous-recovery",
+      "agent_version": "2.4.0",
+      "execution_id": "EXEC-dc419330",
+      "timestamp": "2026-11-28T11:27:33.993230",
+      "incident_id": "INC-0CA57D51",
+      "target_service_id": "SVC-02-ORDER",
+      "recommended_action": "SWITCH_HEALTHY_ENDPOINT",
+      "parameters": {
+        "route_to_replica": "AZ-B-SECONDARY"
+      },
+      "is_disruptive": false,
+      "requires_human_approval": false,
+      "approval_status": "AUTO_APPROVED",
+      "is_reversible": true,
+      "safety_invariants_verified": [
+        "Action 'SWITCH_HEALTHY_ENDPOINT' present in cryptographic allowlist.",
+        "Blast radius checked: Under bounded blast threshold.",
+        "Target service SVC-02-ORDER health check routable.",
+        "Reversibility verified: Action can be undone if verification fails."
+      ],
+      "allowlisted_policy_id": "POL-NET-02-ENDPOINT-FAILOVER"
+    },
+    "execution_result": {
+      "execution_id": "EXEC-dc419330",
+      "incident_id": "INC-0CA57D51",
+      "action_taken": "SWITCH_HEALTHY_ENDPOINT",
+      "approved_by": "Chaos Simulation Safety Policy",
+      "execution_status": "SUCCESS",
+      "duration_ms": 420.0,
+      "simulated": true,
+      "metrics_before": {
+        "api_latency_ms": 2450.0,
+        "error_rate_pct": 38.5,
+        "cpu_utilization": 89.2,
+        "status": "UNHEALTHY"
+      },
+      "metrics_after": {
+        "api_latency_ms": 78.0,
+        "error_rate_pct": 0.0,
+        "cpu_utilization": 38.4,
+        "status": "HEALTHY"
+      },
+      "verification_passed": true,
+      "verification_evidence": [
+        "Latency dropped from 2450.0ms to 78.0ms.",
+        "HTTP 5xx error rate dropped from 38.5% to 0.0%.",
+        "Synthetic health probe /health returned HTTP 200 OK within 18ms."
+      ],
+      "rollback_applied": false,
+      "audit_hash": "0xa16b70373aa80af9"
+    },
+    "audit_trail": [
+      "Step 1: Telemetry ingested for SVC-02-ORDER at 2026-11-28T11:27:33.880250",
+      "Step 2: Agent 1 evaluated Risk: CRITICAL (Score: 69.71), Anomaly: True",
+      "Step 3: Agent 2 diagnosed root cause: 'Inter-pod network ingress packet drop caused by misconfigured security group routing rule.' (Confidence: 44.6%)",
+      "Step 4: Agent 3 evaluated Blast Radius: 52.2/100. Callers impacted: 1",
+      "Step 5: Agent 4 recommended action: SWITCH_HEALTHY_ENDPOINT (Approval: AUTO_APPROVED)",
+      "Step 7-8: Execution SUCCESS in 420.0ms. Verification passed: True"
+    ]
+  },
+  "INC-27A08249": {
+    "incident_id": "INC-27A08249",
+    "created_at": "2026-11-28T11:27:47.932728",
+    "status": "VERIFIED",
+    "telemetry": {
+      "timestamp": "2026-11-28T11:27:47.801517",
+      "service_id": "SVC-02-ORDER",
+      "cpu_utilization": 84.0,
+      "ram_utilization": 94.2,
+      "disk_utilization": 72.0,
+      "api_latency_ms": 1950.0,
+      "network_latency_ms": 450.0,
+      "packet_loss_pct": 18.4,
+      "db_connections": 78,
+      "db_pool_utilization": 92.0,
+      "requests_per_minute": 1800.0,
+      "error_rate_pct": 41.2
+    },
+    "prediction": {
+      "agent_id": "agent-1-predictive-failure",
+      "agent_version": "2.4.0",
+      "execution_id": "EXEC-4e8a41d3",
+      "timestamp": "2026-11-28T11:27:47.927744",
+      "service_id": "SVC-02-ORDER",
+      "risk_level": "CRITICAL",
+      "risk_score": 70.48,
+      "is_anomaly": true,
+      "anomaly_score": -0.2139,
+      "failure_imminent_30m": true,
+      "confidence": 0.8723,
+      "contributing_features": {
+        "api_latency_ms": 141.96,
+        "latency_error_ratio": 108.08,
+        "network_latency_ms": 38.88,
+        "requests_per_minute": 18.54,
+        "ram_utilization": 11.86
+      },
+      "prediction_summary": "Failure risk evaluated as CRITICAL (Score: 70.48/100). Anomaly Detector: FLAGGED. Leading signals: api_latency_ms, latency_error_ratio, network_latency_ms, requests_per_minute, ram_utilization.",
+      "supported_horizon": "30-minute advance forecast window based on sustained telemetry trends"
+    },
+    "diagnosis": {
+      "agent_id": "agent-2-root-cause",
+      "agent_version": "2.4.0",
+      "execution_id": "EXEC-4e8a41d3",
+      "timestamp": "2026-11-28T11:27:47.931727",
+      "incident_id": "INC-27A08249",
+      "service_id": "SVC-02-ORDER",
+      "probable_root_cause": "Inter-pod network ingress packet drop caused by misconfigured security group routing rule.",
+      "confidence_score": 44.1,
+      "uncertainty_score": 55.9,
+      "ranked_candidate_causes": [
+        {
+          "rank": 1,
+          "candidate_cause": "Inter-pod network ingress packet drop caused by misconfigured security group routing rule.",
+          "category": "NETWORK_TIMEOUT",
+          "confidence_score": 24.1,
+          "historical_reference_id": "INC-006"
+        },
+        {
+          "rank": 2,
+          "candidate_cause": "Stale event listener accumulation in websocket dispatch channel preventing socket release.",
+          "category": "MEMORY_LEAK_OOM",
+          "confidence_score": 23.4,
+          "historical_reference_id": "INC-005"
+        },
+        {
+          "rank": 3,
+          "candidate_cause": "External payment gateway endpoint latency timeout and connection pool exhaustion.",
+          "category": "HIGH_API_LATENCY",
+          "confidence_score": 21.0,
+          "historical_reference_id": "INC-001"
+        },
+        {
+          "rank": 4,
+          "candidate_cause": "Flash campaign traffic surge exceeding provisioned ingress connection limits.",
+          "category": "SUDDEN_TRAFFIC_SPIKE",
+          "confidence_score": 20.4,
+          "historical_reference_id": "INC-007"
+        },
+        {
+          "rank": 5,
+          "candidate_cause": "Uncaught JSON parsing exception in webhook deserializer following upstream schema update.",
+          "category": "HTTP_500_ERROR_SPIKE",
+          "confidence_score": 19.1,
+          "historical_reference_id": "INC-002"
+        }
+      ],
+      "historical_matches": [
+        {
+          "incident_id": "INC-006",
+          "similarity_score": 0.241,
+          "failure_category": "NETWORK_TIMEOUT",
+          "verified_root_cause": "Inter-pod network ingress packet drop caused by misconfigured security group routing rule.",
+          "recovery_outcome": "RECOVERED_ENDPOINT_SWITCH"
+        },
+        {
+          "incident_id": "INC-005",
+          "similarity_score": 0.2341,
+          "failure_category": "MEMORY_LEAK_OOM",
+          "verified_root_cause": "Stale event listener accumulation in websocket dispatch channel preventing socket release.",
+          "recovery_outcome": "RECOVERED_RECYCLE_CONNECTIONS"
+        },
+        {
+          "incident_id": "INC-001",
+          "similarity_score": 0.2097,
+          "failure_category": "HIGH_API_LATENCY",
+          "verified_root_cause": "External payment gateway endpoint latency timeout and connection pool exhaustion.",
+          "recovery_outcome": "RECOVERED_CIRCUIT_BREAKER"
+        },
+        {
+          "incident_id": "INC-007",
+          "similarity_score": 0.2042,
+          "failure_category": "SUDDEN_TRAFFIC_SPIKE",
+          "verified_root_cause": "Flash campaign traffic surge exceeding provisioned ingress connection limits.",
+          "recovery_outcome": "RECOVERED_SCALE_REPLICAS"
+        },
+        {
+          "incident_id": "INC-002",
+          "similarity_score": 0.1906,
+          "failure_category": "HTTP_500_ERROR_SPIKE",
+          "verified_root_cause": "Uncaught JSON parsing exception in webhook deserializer following upstream schema update.",
+          "recovery_outcome": "RECOVERED_ROLLBACK"
+        }
+      ],
+      "telemetry_evidence": [
+        "CPU utilization sustained at 84.0% indicates compute saturation.",
+        "API response latency elevated to 1950ms (threshold: 400ms).",
+        "HTTP 5xx error rate spiked to 41.2%.",
+        "Database connection pool saturated at 92.0%.",
+        "Resident memory working set saturated at 94.2%."
+      ],
+      "contradictory_evidence": [],
+      "investigation_recommendations": [
+        "Cross-reference telemetry against historical incident INC-006.",
+        "Check socket hold-time and thread state on target SVC-02-ORDER.",
+        "Evaluate candidate recovery policy before executing disruptive mutations."
+      ]
+    },
+    "impact": {
+      "agent_id": "agent-3-dependency-intelligence",
+      "agent_version": "2.4.0",
+      "execution_id": "EXEC-4e8a41d3",
+      "timestamp": "2026-11-28T11:27:47.932728",
+      "root_service_id": "SVC-02-ORDER",
+      "blast_radius_index": 52.2,
+      "directly_affected_services": [
+        "SVC-05-NOTIFICATION"
+      ],
+      "indirectly_affected_services": [],
+      "cascading_failure_paths": [
+        [
+          "SVC-05-NOTIFICATION",
+          "SVC-02-ORDER"
+        ]
+      ],
+      "has_circular_dependencies": false,
+      "service_centrality_ranks": {
+        "SVC-01-USER": 0.2053,
+        "SVC-02-ORDER": 0.2492,
+        "SVC-03-INVENTORY": 0.2053,
+        "SVC-04-PAYMENT": 0.2053,
+        "SVC-05-NOTIFICATION": 0.1347
+      },
+      "proposed_recovery_ordering": [
+        "SVC-02-ORDER",
+        "SVC-05-NOTIFICATION"
+      ],
+      "graph_metrics": {
+        "total_nodes": 5,
+        "total_edges": 4,
+        "in_degree": 1,
+        "out_degree": 3,
+        "betweenness": 0.25
+      }
+    },
+    "recovery_plan": {
+      "agent_id": "agent-4-autonomous-recovery",
+      "agent_version": "2.4.0",
+      "execution_id": "EXEC-4e8a41d3",
+      "timestamp": "2026-11-28T11:27:47.932728",
+      "incident_id": "INC-27A08249",
+      "target_service_id": "SVC-02-ORDER",
+      "recommended_action": "SWITCH_HEALTHY_ENDPOINT",
+      "parameters": {
+        "route_to_replica": "AZ-B-SECONDARY"
+      },
+      "is_disruptive": false,
+      "requires_human_approval": false,
+      "approval_status": "AUTO_APPROVED",
+      "is_reversible": true,
+      "safety_invariants_verified": [
+        "Action 'SWITCH_HEALTHY_ENDPOINT' present in cryptographic allowlist.",
+        "Blast radius checked: Under bounded blast threshold.",
+        "Target service SVC-02-ORDER health check routable.",
+        "Reversibility verified: Action can be undone if verification fails."
+      ],
+      "allowlisted_policy_id": "POL-NET-02-ENDPOINT-FAILOVER"
+    },
+    "execution_result": {
+      "execution_id": "EXEC-4e8a41d3",
+      "incident_id": "INC-27A08249",
+      "action_taken": "SWITCH_HEALTHY_ENDPOINT",
+      "approved_by": "Chaos Simulation Safety Policy",
+      "execution_status": "SUCCESS",
+      "duration_ms": 420.0,
+      "simulated": true,
+      "metrics_before": {
+        "api_latency_ms": 2450.0,
+        "error_rate_pct": 38.5,
+        "cpu_utilization": 89.2,
+        "status": "UNHEALTHY"
+      },
+      "metrics_after": {
+        "api_latency_ms": 78.0,
+        "error_rate_pct": 0.0,
+        "cpu_utilization": 38.4,
+        "status": "HEALTHY"
+      },
+      "verification_passed": true,
+      "verification_evidence": [
+        "Latency dropped from 2450.0ms to 78.0ms.",
+        "HTTP 5xx error rate dropped from 38.5% to 0.0%.",
+        "Synthetic health probe /health returned HTTP 200 OK within 18ms."
+      ],
+      "rollback_applied": false,
+      "audit_hash": "0xcaee83816d40133e"
+    },
+    "audit_trail": [
+      "Step 1: Telemetry ingested for SVC-02-ORDER at 2026-11-28T11:27:47.801517",
+      "Step 2: Agent 1 evaluated Risk: CRITICAL (Score: 70.48), Anomaly: True",
+      "Step 3: Agent 2 diagnosed root cause: 'Inter-pod network ingress packet drop caused by misconfigured security group routing rule.' (Confidence: 44.1%)",
+      "Step 4: Agent 3 evaluated Blast Radius: 52.2/100. Callers impacted: 1",
+      "Step 5: Agent 4 recommended action: SWITCH_HEALTHY_ENDPOINT (Approval: AUTO_APPROVED)",
+      "Step 7-8: Execution SUCCESS in 420.0ms. Verification passed: True"
+    ]
+  },
+  "INC-962649BC": {
+    "incident_id": "INC-962649BC",
+    "created_at": "2026-11-28T11:27:49.463930",
+    "status": "VERIFIED",
+    "telemetry": {
+      "timestamp": "2026-11-28T11:27:49.371999",
+      "service_id": "SVC-02-ORDER",
+      "cpu_utilization": 84.0,
+      "ram_utilization": 94.2,
+      "disk_utilization": 72.0,
+      "api_latency_ms": 1950.0,
+      "network_latency_ms": 450.0,
+      "packet_loss_pct": 18.4,
+      "db_connections": 78,
+      "db_pool_utilization": 92.0,
+      "requests_per_minute": 1800.0,
+      "error_rate_pct": 41.2
+    },
+    "prediction": {
+      "agent_id": "agent-1-predictive-failure",
+      "agent_version": "2.4.0",
+      "execution_id": "EXEC-5123ef54",
+      "timestamp": "2026-11-28T11:27:49.459979",
+      "service_id": "SVC-02-ORDER",
+      "risk_level": "CRITICAL",
+      "risk_score": 70.48,
+      "is_anomaly": true,
+      "anomaly_score": -0.2139,
+      "failure_imminent_30m": true,
+      "confidence": 0.8723,
+      "contributing_features": {
+        "api_latency_ms": 141.96,
+        "latency_error_ratio": 108.08,
+        "network_latency_ms": 38.88,
+        "requests_per_minute": 18.54,
+        "ram_utilization": 11.86
+      },
+      "prediction_summary": "Failure risk evaluated as CRITICAL (Score: 70.48/100). Anomaly Detector: FLAGGED. Leading signals: api_latency_ms, latency_error_ratio, network_latency_ms, requests_per_minute, ram_utilization.",
+      "supported_horizon": "30-minute advance forecast window based on sustained telemetry trends"
+    },
+    "diagnosis": {
+      "agent_id": "agent-2-root-cause",
+      "agent_version": "2.4.0",
+      "execution_id": "EXEC-5123ef54",
+      "timestamp": "2026-11-28T11:27:49.462929",
+      "incident_id": "INC-962649BC",
+      "service_id": "SVC-02-ORDER",
+      "probable_root_cause": "Inter-pod network ingress packet drop caused by misconfigured security group routing rule.",
+      "confidence_score": 44.1,
+      "uncertainty_score": 55.9,
+      "ranked_candidate_causes": [
+        {
+          "rank": 1,
+          "candidate_cause": "Inter-pod network ingress packet drop caused by misconfigured security group routing rule.",
+          "category": "NETWORK_TIMEOUT",
+          "confidence_score": 24.1,
+          "historical_reference_id": "INC-006"
+        },
+        {
+          "rank": 2,
+          "candidate_cause": "Stale event listener accumulation in websocket dispatch channel preventing socket release.",
+          "category": "MEMORY_LEAK_OOM",
+          "confidence_score": 23.4,
+          "historical_reference_id": "INC-005"
+        },
+        {
+          "rank": 3,
+          "candidate_cause": "External payment gateway endpoint latency timeout and connection pool exhaustion.",
+          "category": "HIGH_API_LATENCY",
+          "confidence_score": 21.0,
+          "historical_reference_id": "INC-001"
+        },
+        {
+          "rank": 4,
+          "candidate_cause": "Flash campaign traffic surge exceeding provisioned ingress connection limits.",
+          "category": "SUDDEN_TRAFFIC_SPIKE",
+          "confidence_score": 20.4,
+          "historical_reference_id": "INC-007"
+        },
+        {
+          "rank": 5,
+          "candidate_cause": "Uncaught JSON parsing exception in webhook deserializer following upstream schema update.",
+          "category": "HTTP_500_ERROR_SPIKE",
+          "confidence_score": 19.1,
+          "historical_reference_id": "INC-002"
+        }
+      ],
+      "historical_matches": [
+        {
+          "incident_id": "INC-006",
+          "similarity_score": 0.241,
+          "failure_category": "NETWORK_TIMEOUT",
+          "verified_root_cause": "Inter-pod network ingress packet drop caused by misconfigured security group routing rule.",
+          "recovery_outcome": "RECOVERED_ENDPOINT_SWITCH"
+        },
+        {
+          "incident_id": "INC-005",
+          "similarity_score": 0.2341,
+          "failure_category": "MEMORY_LEAK_OOM",
+          "verified_root_cause": "Stale event listener accumulation in websocket dispatch channel preventing socket release.",
+          "recovery_outcome": "RECOVERED_RECYCLE_CONNECTIONS"
+        },
+        {
+          "incident_id": "INC-001",
+          "similarity_score": 0.2097,
+          "failure_category": "HIGH_API_LATENCY",
+          "verified_root_cause": "External payment gateway endpoint latency timeout and connection pool exhaustion.",
+          "recovery_outcome": "RECOVERED_CIRCUIT_BREAKER"
+        },
+        {
+          "incident_id": "INC-007",
+          "similarity_score": 0.2042,
+          "failure_category": "SUDDEN_TRAFFIC_SPIKE",
+          "verified_root_cause": "Flash campaign traffic surge exceeding provisioned ingress connection limits.",
+          "recovery_outcome": "RECOVERED_SCALE_REPLICAS"
+        },
+        {
+          "incident_id": "INC-002",
+          "similarity_score": 0.1906,
+          "failure_category": "HTTP_500_ERROR_SPIKE",
+          "verified_root_cause": "Uncaught JSON parsing exception in webhook deserializer following upstream schema update.",
+          "recovery_outcome": "RECOVERED_ROLLBACK"
+        }
+      ],
+      "telemetry_evidence": [
+        "CPU utilization sustained at 84.0% indicates compute saturation.",
+        "API response latency elevated to 1950ms (threshold: 400ms).",
+        "HTTP 5xx error rate spiked to 41.2%.",
+        "Database connection pool saturated at 92.0%.",
+        "Resident memory working set saturated at 94.2%."
+      ],
+      "contradictory_evidence": [],
+      "investigation_recommendations": [
+        "Cross-reference telemetry against historical incident INC-006.",
+        "Check socket hold-time and thread state on target SVC-02-ORDER.",
+        "Evaluate candidate recovery policy before executing disruptive mutations."
+      ]
+    },
+    "impact": {
+      "agent_id": "agent-3-dependency-intelligence",
+      "agent_version": "2.4.0",
+      "execution_id": "EXEC-5123ef54",
+      "timestamp": "2026-11-28T11:27:49.462929",
+      "root_service_id": "SVC-02-ORDER",
+      "blast_radius_index": 52.2,
+      "directly_affected_services": [
+        "SVC-05-NOTIFICATION"
+      ],
+      "indirectly_affected_services": [],
+      "cascading_failure_paths": [
+        [
+          "SVC-05-NOTIFICATION",
+          "SVC-02-ORDER"
+        ]
+      ],
+      "has_circular_dependencies": false,
+      "service_centrality_ranks": {
+        "SVC-01-USER": 0.2053,
+        "SVC-02-ORDER": 0.2492,
+        "SVC-03-INVENTORY": 0.2053,
+        "SVC-04-PAYMENT": 0.2053,
+        "SVC-05-NOTIFICATION": 0.1347
+      },
+      "proposed_recovery_ordering": [
+        "SVC-02-ORDER",
+        "SVC-05-NOTIFICATION"
+      ],
+      "graph_metrics": {
+        "total_nodes": 5,
+        "total_edges": 4,
+        "in_degree": 1,
+        "out_degree": 3,
+        "betweenness": 0.25
+      }
+    },
+    "recovery_plan": {
+      "agent_id": "agent-4-autonomous-recovery",
+      "agent_version": "2.4.0",
+      "execution_id": "EXEC-5123ef54",
+      "timestamp": "2026-11-28T11:27:49.462929",
+      "incident_id": "INC-962649BC",
+      "target_service_id": "SVC-02-ORDER",
+      "recommended_action": "SWITCH_HEALTHY_ENDPOINT",
+      "parameters": {
+        "route_to_replica": "AZ-B-SECONDARY"
+      },
+      "is_disruptive": false,
+      "requires_human_approval": false,
+      "approval_status": "AUTO_APPROVED",
+      "is_reversible": true,
+      "safety_invariants_verified": [
+        "Action 'SWITCH_HEALTHY_ENDPOINT' present in cryptographic allowlist.",
+        "Blast radius checked: Under bounded blast threshold.",
+        "Target service SVC-02-ORDER health check routable.",
+        "Reversibility verified: Action can be undone if verification fails."
+      ],
+      "allowlisted_policy_id": "POL-NET-02-ENDPOINT-FAILOVER"
+    },
+    "execution_result": {
+      "execution_id": "EXEC-5123ef54",
+      "incident_id": "INC-962649BC",
+      "action_taken": "SWITCH_HEALTHY_ENDPOINT",
+      "approved_by": "Chaos Simulation Safety Policy",
+      "execution_status": "SUCCESS",
+      "duration_ms": 420.0,
+      "simulated": true,
+      "metrics_before": {
+        "api_latency_ms": 2450.0,
+        "error_rate_pct": 38.5,
+        "cpu_utilization": 89.2,
+        "status": "UNHEALTHY"
+      },
+      "metrics_after": {
+        "api_latency_ms": 78.0,
+        "error_rate_pct": 0.0,
+        "cpu_utilization": 38.4,
+        "status": "HEALTHY"
+      },
+      "verification_passed": true,
+      "verification_evidence": [
+        "Latency dropped from 2450.0ms to 78.0ms.",
+        "HTTP 5xx error rate dropped from 38.5% to 0.0%.",
+        "Synthetic health probe /health returned HTTP 200 OK within 18ms."
+      ],
+      "rollback_applied": false,
+      "audit_hash": "0xd51d14db48fbb453"
+    },
+    "audit_trail": [
+      "Step 1: Telemetry ingested for SVC-02-ORDER at 2026-11-28T11:27:49.371999",
+      "Step 2: Agent 1 evaluated Risk: CRITICAL (Score: 70.48), Anomaly: True",
+      "Step 3: Agent 2 diagnosed root cause: 'Inter-pod network ingress packet drop caused by misconfigured security group routing rule.' (Confidence: 44.1%)",
+      "Step 4: Agent 3 evaluated Blast Radius: 52.2/100. Callers impacted: 1",
+      "Step 5: Agent 4 recommended action: SWITCH_HEALTHY_ENDPOINT (Approval: AUTO_APPROVED)",
+      "Step 7-8: Execution SUCCESS in 420.0ms. Verification passed: True"
+    ]
+  },
+  "INC-B0087C33": {
+    "incident_id": "INC-B0087C33",
+    "created_at": "2026-11-28T11:27:50.614741",
+    "status": "VERIFIED",
+    "telemetry": {
+      "timestamp": "2026-11-28T11:27:50.502251",
+      "service_id": "SVC-02-ORDER",
+      "cpu_utilization": 84.0,
+      "ram_utilization": 94.2,
+      "disk_utilization": 72.0,
+      "api_latency_ms": 1950.0,
+      "network_latency_ms": 450.0,
+      "packet_loss_pct": 18.4,
+      "db_connections": 78,
+      "db_pool_utilization": 92.0,
+      "requests_per_minute": 1800.0,
+      "error_rate_pct": 41.2
+    },
+    "prediction": {
+      "agent_id": "agent-1-predictive-failure",
+      "agent_version": "2.4.0",
+      "execution_id": "EXEC-9fa51275",
+      "timestamp": "2026-11-28T11:27:50.610626",
+      "service_id": "SVC-02-ORDER",
+      "risk_level": "CRITICAL",
+      "risk_score": 70.48,
+      "is_anomaly": true,
+      "anomaly_score": -0.2139,
+      "failure_imminent_30m": true,
+      "confidence": 0.8723,
+      "contributing_features": {
+        "api_latency_ms": 141.96,
+        "latency_error_ratio": 108.08,
+        "network_latency_ms": 38.88,
+        "requests_per_minute": 18.54,
+        "ram_utilization": 11.86
+      },
+      "prediction_summary": "Failure risk evaluated as CRITICAL (Score: 70.48/100). Anomaly Detector: FLAGGED. Leading signals: api_latency_ms, latency_error_ratio, network_latency_ms, requests_per_minute, ram_utilization.",
+      "supported_horizon": "30-minute advance forecast window based on sustained telemetry trends"
+    },
+    "diagnosis": {
+      "agent_id": "agent-2-root-cause",
+      "agent_version": "2.4.0",
+      "execution_id": "EXEC-9fa51275",
+      "timestamp": "2026-11-28T11:27:50.614741",
+      "incident_id": "INC-B0087C33",
+      "service_id": "SVC-02-ORDER",
+      "probable_root_cause": "Inter-pod network ingress packet drop caused by misconfigured security group routing rule.",
+      "confidence_score": 44.1,
+      "uncertainty_score": 55.9,
+      "ranked_candidate_causes": [
+        {
+          "rank": 1,
+          "candidate_cause": "Inter-pod network ingress packet drop caused by misconfigured security group routing rule.",
+          "category": "NETWORK_TIMEOUT",
+          "confidence_score": 24.1,
+          "historical_reference_id": "INC-006"
+        },
+        {
+          "rank": 2,
+          "candidate_cause": "Stale event listener accumulation in websocket dispatch channel preventing socket release.",
+          "category": "MEMORY_LEAK_OOM",
+          "confidence_score": 23.4,
+          "historical_reference_id": "INC-005"
+        },
+        {
+          "rank": 3,
+          "candidate_cause": "External payment gateway endpoint latency timeout and connection pool exhaustion.",
+          "category": "HIGH_API_LATENCY",
+          "confidence_score": 21.0,
+          "historical_reference_id": "INC-001"
+        },
+        {
+          "rank": 4,
+          "candidate_cause": "Flash campaign traffic surge exceeding provisioned ingress connection limits.",
+          "category": "SUDDEN_TRAFFIC_SPIKE",
+          "confidence_score": 20.4,
+          "historical_reference_id": "INC-007"
+        },
+        {
+          "rank": 5,
+          "candidate_cause": "Uncaught JSON parsing exception in webhook deserializer following upstream schema update.",
+          "category": "HTTP_500_ERROR_SPIKE",
+          "confidence_score": 19.1,
+          "historical_reference_id": "INC-002"
+        }
+      ],
+      "historical_matches": [
+        {
+          "incident_id": "INC-006",
+          "similarity_score": 0.241,
+          "failure_category": "NETWORK_TIMEOUT",
+          "verified_root_cause": "Inter-pod network ingress packet drop caused by misconfigured security group routing rule.",
+          "recovery_outcome": "RECOVERED_ENDPOINT_SWITCH"
+        },
+        {
+          "incident_id": "INC-005",
+          "similarity_score": 0.2341,
+          "failure_category": "MEMORY_LEAK_OOM",
+          "verified_root_cause": "Stale event listener accumulation in websocket dispatch channel preventing socket release.",
+          "recovery_outcome": "RECOVERED_RECYCLE_CONNECTIONS"
+        },
+        {
+          "incident_id": "INC-001",
+          "similarity_score": 0.2097,
+          "failure_category": "HIGH_API_LATENCY",
+          "verified_root_cause": "External payment gateway endpoint latency timeout and connection pool exhaustion.",
+          "recovery_outcome": "RECOVERED_CIRCUIT_BREAKER"
+        },
+        {
+          "incident_id": "INC-007",
+          "similarity_score": 0.2042,
+          "failure_category": "SUDDEN_TRAFFIC_SPIKE",
+          "verified_root_cause": "Flash campaign traffic surge exceeding provisioned ingress connection limits.",
+          "recovery_outcome": "RECOVERED_SCALE_REPLICAS"
+        },
+        {
+          "incident_id": "INC-002",
+          "similarity_score": 0.1906,
+          "failure_category": "HTTP_500_ERROR_SPIKE",
+          "verified_root_cause": "Uncaught JSON parsing exception in webhook deserializer following upstream schema update.",
+          "recovery_outcome": "RECOVERED_ROLLBACK"
+        }
+      ],
+      "telemetry_evidence": [
+        "CPU utilization sustained at 84.0% indicates compute saturation.",
+        "API response latency elevated to 1950ms (threshold: 400ms).",
+        "HTTP 5xx error rate spiked to 41.2%.",
+        "Database connection pool saturated at 92.0%.",
+        "Resident memory working set saturated at 94.2%."
+      ],
+      "contradictory_evidence": [],
+      "investigation_recommendations": [
+        "Cross-reference telemetry against historical incident INC-006.",
+        "Check socket hold-time and thread state on target SVC-02-ORDER.",
+        "Evaluate candidate recovery policy before executing disruptive mutations."
+      ]
+    },
+    "impact": {
+      "agent_id": "agent-3-dependency-intelligence",
+      "agent_version": "2.4.0",
+      "execution_id": "EXEC-9fa51275",
+      "timestamp": "2026-11-28T11:27:50.614741",
+      "root_service_id": "SVC-02-ORDER",
+      "blast_radius_index": 52.2,
+      "directly_affected_services": [
+        "SVC-05-NOTIFICATION"
+      ],
+      "indirectly_affected_services": [],
+      "cascading_failure_paths": [
+        [
+          "SVC-05-NOTIFICATION",
+          "SVC-02-ORDER"
+        ]
+      ],
+      "has_circular_dependencies": false,
+      "service_centrality_ranks": {
+        "SVC-01-USER": 0.2053,
+        "SVC-02-ORDER": 0.2492,
+        "SVC-03-INVENTORY": 0.2053,
+        "SVC-04-PAYMENT": 0.2053,
+        "SVC-05-NOTIFICATION": 0.1347
+      },
+      "proposed_recovery_ordering": [
+        "SVC-02-ORDER",
+        "SVC-05-NOTIFICATION"
+      ],
+      "graph_metrics": {
+        "total_nodes": 5,
+        "total_edges": 4,
+        "in_degree": 1,
+        "out_degree": 3,
+        "betweenness": 0.25
+      }
+    },
+    "recovery_plan": {
+      "agent_id": "agent-4-autonomous-recovery",
+      "agent_version": "2.4.0",
+      "execution_id": "EXEC-9fa51275",
+      "timestamp": "2026-11-28T11:27:50.614741",
+      "incident_id": "INC-B0087C33",
+      "target_service_id": "SVC-02-ORDER",
+      "recommended_action": "SWITCH_HEALTHY_ENDPOINT",
+      "parameters": {
+        "route_to_replica": "AZ-B-SECONDARY"
+      },
+      "is_disruptive": false,
+      "requires_human_approval": false,
+      "approval_status": "AUTO_APPROVED",
+      "is_reversible": true,
+      "safety_invariants_verified": [
+        "Action 'SWITCH_HEALTHY_ENDPOINT' present in cryptographic allowlist.",
+        "Blast radius checked: Under bounded blast threshold.",
+        "Target service SVC-02-ORDER health check routable.",
+        "Reversibility verified: Action can be undone if verification fails."
+      ],
+      "allowlisted_policy_id": "POL-NET-02-ENDPOINT-FAILOVER"
+    },
+    "execution_result": {
+      "execution_id": "EXEC-9fa51275",
+      "incident_id": "INC-B0087C33",
+      "action_taken": "SWITCH_HEALTHY_ENDPOINT",
+      "approved_by": "Chaos Simulation Safety Policy",
+      "execution_status": "SUCCESS",
+      "duration_ms": 420.0,
+      "simulated": true,
+      "metrics_before": {
+        "api_latency_ms": 2450.0,
+        "error_rate_pct": 38.5,
+        "cpu_utilization": 89.2,
+        "status": "UNHEALTHY"
+      },
+      "metrics_after": {
+        "api_latency_ms": 78.0,
+        "error_rate_pct": 0.0,
+        "cpu_utilization": 38.4,
+        "status": "HEALTHY"
+      },
+      "verification_passed": true,
+      "verification_evidence": [
+        "Latency dropped from 2450.0ms to 78.0ms.",
+        "HTTP 5xx error rate dropped from 38.5% to 0.0%.",
+        "Synthetic health probe /health returned HTTP 200 OK within 18ms."
+      ],
+      "rollback_applied": false,
+      "audit_hash": "0xd3db4e6e60e8a87b"
+    },
+    "audit_trail": [
+      "Step 1: Telemetry ingested for SVC-02-ORDER at 2026-11-28T11:27:50.502251",
+      "Step 2: Agent 1 evaluated Risk: CRITICAL (Score: 70.48), Anomaly: True",
+      "Step 3: Agent 2 diagnosed root cause: 'Inter-pod network ingress packet drop caused by misconfigured security group routing rule.' (Confidence: 44.1%)",
+      "Step 4: Agent 3 evaluated Blast Radius: 52.2/100. Callers impacted: 1",
+      "Step 5: Agent 4 recommended action: SWITCH_HEALTHY_ENDPOINT (Approval: AUTO_APPROVED)",
+      "Step 7-8: Execution SUCCESS in 420.0ms. Verification passed: True"
+    ]
+  },
+  "INC-C103BF91": {
+    "incident_id": "INC-C103BF91",
+    "created_at": "2026-11-28T11:28:01.815384",
+    "status": "RECOVERY_PROPOSED",
+    "telemetry": {
+      "timestamp": "2026-11-28T11:28:01.704303",
+      "service_id": "SVC-02-ORDER",
+      "cpu_utilization": 78.0,
+      "ram_utilization": 99.8,
+      "disk_utilization": 58.0,
+      "api_latency_ms": 1800.0,
+      "network_latency_ms": 65.0,
+      "packet_loss_pct": 14.2,
+      "db_connections": 90,
+      "db_pool_utilization": 88.0,
+      "requests_per_minute": 1400.0,
+      "error_rate_pct": 88.5
+    },
+    "prediction": {
+      "agent_id": "agent-1-predictive-failure",
+      "agent_version": "2.4.0",
+      "execution_id": "EXEC-4ed7dbfe",
+      "timestamp": "2026-11-28T11:28:01.812394",
+      "service_id": "SVC-02-ORDER",
+      "risk_level": "CRITICAL",
+      "risk_score": 72.17,
+      "is_anomaly": true,
+      "anomaly_score": -0.2005,
+      "failure_imminent_30m": true,
+      "confidence": 0.9023,
+      "contributing_features": {
+        "latency_error_ratio": 214.02,
+        "api_latency_ms": 131.04,
+        "requests_per_minute": 14.42,
+        "ram_utilization": 12.56,
+        "error_rate_pct": 8.47
+      },
+      "prediction_summary": "Failure risk evaluated as CRITICAL (Score: 72.17/100). Anomaly Detector: FLAGGED. Leading signals: latency_error_ratio, api_latency_ms, requests_per_minute, ram_utilization, error_rate_pct.",
+      "supported_horizon": "30-minute advance forecast window based on sustained telemetry trends"
+    },
+    "diagnosis": {
+      "agent_id": "agent-2-root-cause",
+      "agent_version": "2.4.0",
+      "execution_id": "EXEC-4ed7dbfe",
+      "timestamp": "2026-11-28T11:28:01.815384",
+      "incident_id": "INC-C103BF91",
+      "service_id": "SVC-02-ORDER",
+      "probable_root_cause": "Kubernetes OOMKilled signal triggered by unbounded product catalog cache growth.",
+      "confidence_score": 48.6,
+      "uncertainty_score": 51.4,
+      "ranked_candidate_causes": [
+        {
+          "rank": 1,
+          "candidate_cause": "Kubernetes OOMKilled signal triggered by unbounded product catalog cache growth.",
+          "category": "SERVICE_INSTANCE_CRASH",
+          "confidence_score": 28.6,
+          "historical_reference_id": "INC-003"
+        },
+        {
+          "rank": 2,
+          "candidate_cause": "Stale event listener accumulation in websocket dispatch channel preventing socket release.",
+          "category": "MEMORY_LEAK_OOM",
+          "confidence_score": 24.6,
+          "historical_reference_id": "INC-005"
+        },
+        {
+          "rank": 3,
+          "candidate_cause": "Uncaught JSON parsing exception in webhook deserializer following upstream schema update.",
+          "category": "HTTP_500_ERROR_SPIKE",
+          "confidence_score": 20.9,
+          "historical_reference_id": "INC-002"
+        },
+        {
+          "rank": 4,
+          "candidate_cause": "External payment gateway endpoint latency timeout and connection pool exhaustion.",
+          "category": "HIGH_API_LATENCY",
+          "confidence_score": 16.6,
+          "historical_reference_id": "INC-001"
+        },
+        {
+          "rank": 5,
+          "candidate_cause": "Flash campaign traffic surge exceeding provisioned ingress connection limits.",
+          "category": "SUDDEN_TRAFFIC_SPIKE",
+          "confidence_score": 14.9,
+          "historical_reference_id": "INC-007"
+        }
+      ],
+      "historical_matches": [
+        {
+          "incident_id": "INC-003",
+          "similarity_score": 0.2859,
+          "failure_category": "SERVICE_INSTANCE_CRASH",
+          "verified_root_cause": "Kubernetes OOMKilled signal triggered by unbounded product catalog cache growth.",
+          "recovery_outcome": "RECOVERED_RESTART"
+        },
+        {
+          "incident_id": "INC-005",
+          "similarity_score": 0.2461,
+          "failure_category": "MEMORY_LEAK_OOM",
+          "verified_root_cause": "Stale event listener accumulation in websocket dispatch channel preventing socket release.",
+          "recovery_outcome": "RECOVERED_RECYCLE_CONNECTIONS"
+        },
+        {
+          "incident_id": "INC-002",
+          "similarity_score": 0.2088,
+          "failure_category": "HTTP_500_ERROR_SPIKE",
+          "verified_root_cause": "Uncaught JSON parsing exception in webhook deserializer following upstream schema update.",
+          "recovery_outcome": "RECOVERED_ROLLBACK"
+        },
+        {
+          "incident_id": "INC-001",
+          "similarity_score": 0.1664,
+          "failure_category": "HIGH_API_LATENCY",
+          "verified_root_cause": "External payment gateway endpoint latency timeout and connection pool exhaustion.",
+          "recovery_outcome": "RECOVERED_CIRCUIT_BREAKER"
+        },
+        {
+          "incident_id": "INC-007",
+          "similarity_score": 0.1488,
+          "failure_category": "SUDDEN_TRAFFIC_SPIKE",
+          "verified_root_cause": "Flash campaign traffic surge exceeding provisioned ingress connection limits.",
+          "recovery_outcome": "RECOVERED_SCALE_REPLICAS"
+        }
+      ],
+      "telemetry_evidence": [
+        "API response latency elevated to 1800ms (threshold: 400ms).",
+        "HTTP 5xx error rate spiked to 88.5%.",
+        "Database connection pool saturated at 88.0%.",
+        "Resident memory working set saturated at 99.8%."
+      ],
+      "contradictory_evidence": [
+        "CPU utilization is nominal at 78.0%; compute exhaustion unlikely."
+      ],
+      "investigation_recommendations": [
+        "Cross-reference telemetry against historical incident INC-003.",
+        "Check socket hold-time and thread state on target SVC-02-ORDER.",
+        "Evaluate candidate recovery policy before executing disruptive mutations."
+      ]
+    },
+    "impact": {
+      "agent_id": "agent-3-dependency-intelligence",
+      "agent_version": "2.4.0",
+      "execution_id": "EXEC-4ed7dbfe",
+      "timestamp": "2026-11-28T11:28:01.815384",
+      "root_service_id": "SVC-02-ORDER",
+      "blast_radius_index": 52.2,
+      "directly_affected_services": [
+        "SVC-05-NOTIFICATION"
+      ],
+      "indirectly_affected_services": [],
+      "cascading_failure_paths": [
+        [
+          "SVC-05-NOTIFICATION",
+          "SVC-02-ORDER"
+        ]
+      ],
+      "has_circular_dependencies": false,
+      "service_centrality_ranks": {
+        "SVC-01-USER": 0.2053,
+        "SVC-02-ORDER": 0.2492,
+        "SVC-03-INVENTORY": 0.2053,
+        "SVC-04-PAYMENT": 0.2053,
+        "SVC-05-NOTIFICATION": 0.1347
+      },
+      "proposed_recovery_ordering": [
+        "SVC-02-ORDER",
+        "SVC-05-NOTIFICATION"
+      ],
+      "graph_metrics": {
+        "total_nodes": 5,
+        "total_edges": 4,
+        "in_degree": 1,
+        "out_degree": 3,
+        "betweenness": 0.25
+      }
+    },
+    "recovery_plan": {
+      "agent_id": "agent-4-autonomous-recovery",
+      "agent_version": "2.4.0",
+      "execution_id": "EXEC-4ed7dbfe",
+      "timestamp": "2026-11-28T11:28:01.815384",
+      "incident_id": "INC-C103BF91",
+      "target_service_id": "SVC-02-ORDER",
+      "recommended_action": "RESTART_INSTANCE",
+      "parameters": {
+        "drain_timeout_s": 30,
+        "graceful": true
+      },
+      "is_disruptive": true,
+      "requires_human_approval": true,
+      "approval_status": "PENDING",
+      "is_reversible": true,
+      "safety_invariants_verified": [
+        "Action 'RESTART_INSTANCE' present in cryptographic allowlist.",
+        "Blast radius checked: Under bounded blast threshold.",
+        "Target service SVC-02-ORDER health check routable.",
+        "Reversibility verified: Action can be undone if verification fails."
+      ],
+      "allowlisted_policy_id": "POL-K8S-02-POD-RESTART"
+    },
+    "execution_result": null,
+    "audit_trail": [
+      "Step 1: Telemetry ingested for SVC-02-ORDER at 2026-11-28T11:28:01.704303",
+      "Step 2: Agent 1 evaluated Risk: CRITICAL (Score: 72.17), Anomaly: True",
+      "Step 3: Agent 2 diagnosed root cause: 'Kubernetes OOMKilled signal triggered by unbounded product catalog cache growth.' (Confidence: 48.6%)",
+      "Step 4: Agent 3 evaluated Blast Radius: 52.2/100. Callers impacted: 1",
+      "Step 5: Agent 4 recommended action: RESTART_INSTANCE (Approval: PENDING)",
+      "Step 6: Paused execution awaiting manual human-in-the-loop authorization."
+    ]
+  },
+  "INC-3385810D": {
+    "incident_id": "INC-3385810D",
+    "created_at": "2026-11-28T11:28:07.509713",
+    "status": "VERIFIED",
+    "telemetry": {
+      "timestamp": "2026-11-28T11:28:07.383176",
+      "service_id": "SVC-02-ORDER",
+      "cpu_utilization": 84.0,
+      "ram_utilization": 94.2,
+      "disk_utilization": 72.0,
+      "api_latency_ms": 1950.0,
+      "network_latency_ms": 450.0,
+      "packet_loss_pct": 18.4,
+      "db_connections": 78,
+      "db_pool_utilization": 92.0,
+      "requests_per_minute": 1800.0,
+      "error_rate_pct": 41.2
+    },
+    "prediction": {
+      "agent_id": "agent-1-predictive-failure",
+      "agent_version": "2.4.0",
+      "execution_id": "EXEC-86f18d67",
+      "timestamp": "2026-11-28T11:28:07.502705",
+      "service_id": "SVC-02-ORDER",
+      "risk_level": "CRITICAL",
+      "risk_score": 72.31,
+      "is_anomaly": true,
+      "anomaly_score": -0.2282,
+      "failure_imminent_30m": true,
+      "confidence": 0.8923,
+      "contributing_features": {
+        "api_latency_ms": 141.96,
+        "latency_error_ratio": 108.08,
+        "network_latency_ms": 38.88,
+        "requests_per_minute": 18.54,
+        "ram_utilization": 11.86
+      },
+      "prediction_summary": "Failure risk evaluated as CRITICAL (Score: 72.31/100). Anomaly Detector: FLAGGED. Leading signals: api_latency_ms, latency_error_ratio, network_latency_ms, requests_per_minute, ram_utilization.",
+      "supported_horizon": "30-minute advance forecast window based on sustained telemetry trends"
+    },
+    "diagnosis": {
+      "agent_id": "agent-2-root-cause",
+      "agent_version": "2.4.0",
+      "execution_id": "EXEC-86f18d67",
+      "timestamp": "2026-11-28T11:28:07.508581",
+      "incident_id": "INC-3385810D",
+      "service_id": "SVC-02-ORDER",
+      "probable_root_cause": "Inter-pod network ingress packet drop caused by misconfigured security group routing rule.",
+      "confidence_score": 44.1,
+      "uncertainty_score": 55.9,
+      "ranked_candidate_causes": [
+        {
+          "rank": 1,
+          "candidate_cause": "Inter-pod network ingress packet drop caused by misconfigured security group routing rule.",
+          "category": "NETWORK_TIMEOUT",
+          "confidence_score": 24.1,
+          "historical_reference_id": "INC-006"
+        },
+        {
+          "rank": 2,
+          "candidate_cause": "Stale event listener accumulation in websocket dispatch channel preventing socket release.",
+          "category": "MEMORY_LEAK_OOM",
+          "confidence_score": 23.4,
+          "historical_reference_id": "INC-005"
+        },
+        {
+          "rank": 3,
+          "candidate_cause": "External payment gateway endpoint latency timeout and connection pool exhaustion.",
+          "category": "HIGH_API_LATENCY",
+          "confidence_score": 21.0,
+          "historical_reference_id": "INC-001"
+        },
+        {
+          "rank": 4,
+          "candidate_cause": "Flash campaign traffic surge exceeding provisioned ingress connection limits.",
+          "category": "SUDDEN_TRAFFIC_SPIKE",
+          "confidence_score": 20.4,
+          "historical_reference_id": "INC-007"
+        },
+        {
+          "rank": 5,
+          "candidate_cause": "Uncaught JSON parsing exception in webhook deserializer following upstream schema update.",
+          "category": "HTTP_500_ERROR_SPIKE",
+          "confidence_score": 19.1,
+          "historical_reference_id": "INC-002"
+        }
+      ],
+      "historical_matches": [
+        {
+          "incident_id": "INC-006",
+          "similarity_score": 0.241,
+          "failure_category": "NETWORK_TIMEOUT",
+          "verified_root_cause": "Inter-pod network ingress packet drop caused by misconfigured security group routing rule.",
+          "recovery_outcome": "RECOVERED_ENDPOINT_SWITCH"
+        },
+        {
+          "incident_id": "INC-005",
+          "similarity_score": 0.2341,
+          "failure_category": "MEMORY_LEAK_OOM",
+          "verified_root_cause": "Stale event listener accumulation in websocket dispatch channel preventing socket release.",
+          "recovery_outcome": "RECOVERED_RECYCLE_CONNECTIONS"
+        },
+        {
+          "incident_id": "INC-001",
+          "similarity_score": 0.2097,
+          "failure_category": "HIGH_API_LATENCY",
+          "verified_root_cause": "External payment gateway endpoint latency timeout and connection pool exhaustion.",
+          "recovery_outcome": "RECOVERED_CIRCUIT_BREAKER"
+        },
+        {
+          "incident_id": "INC-007",
+          "similarity_score": 0.2042,
+          "failure_category": "SUDDEN_TRAFFIC_SPIKE",
+          "verified_root_cause": "Flash campaign traffic surge exceeding provisioned ingress connection limits.",
+          "recovery_outcome": "RECOVERED_SCALE_REPLICAS"
+        },
+        {
+          "incident_id": "INC-002",
+          "similarity_score": 0.1906,
+          "failure_category": "HTTP_500_ERROR_SPIKE",
+          "verified_root_cause": "Uncaught JSON parsing exception in webhook deserializer following upstream schema update.",
+          "recovery_outcome": "RECOVERED_ROLLBACK"
+        }
+      ],
+      "telemetry_evidence": [
+        "CPU utilization sustained at 84.0% indicates compute saturation.",
+        "API response latency elevated to 1950ms (threshold: 400ms).",
+        "HTTP 5xx error rate spiked to 41.2%.",
+        "Database connection pool saturated at 92.0%.",
+        "Resident memory working set saturated at 94.2%."
+      ],
+      "contradictory_evidence": [],
+      "investigation_recommendations": [
+        "Cross-reference telemetry against historical incident INC-006.",
+        "Check socket hold-time and thread state on target SVC-02-ORDER.",
+        "Evaluate candidate recovery policy before executing disruptive mutations."
+      ]
+    },
+    "impact": {
+      "agent_id": "agent-3-dependency-intelligence",
+      "agent_version": "2.4.0",
+      "execution_id": "EXEC-86f18d67",
+      "timestamp": "2026-11-28T11:28:07.509713",
+      "root_service_id": "SVC-02-ORDER",
+      "blast_radius_index": 52.2,
+      "directly_affected_services": [
+        "SVC-05-NOTIFICATION"
+      ],
+      "indirectly_affected_services": [],
+      "cascading_failure_paths": [
+        [
+          "SVC-05-NOTIFICATION",
+          "SVC-02-ORDER"
+        ]
+      ],
+      "has_circular_dependencies": false,
+      "service_centrality_ranks": {
+        "SVC-01-USER": 0.2053,
+        "SVC-02-ORDER": 0.2492,
+        "SVC-03-INVENTORY": 0.2053,
+        "SVC-04-PAYMENT": 0.2053,
+        "SVC-05-NOTIFICATION": 0.1347
+      },
+      "proposed_recovery_ordering": [
+        "SVC-02-ORDER",
+        "SVC-05-NOTIFICATION"
+      ],
+      "graph_metrics": {
+        "total_nodes": 5,
+        "total_edges": 4,
+        "in_degree": 1,
+        "out_degree": 3,
+        "betweenness": 0.25
+      }
+    },
+    "recovery_plan": {
+      "agent_id": "agent-4-autonomous-recovery",
+      "agent_version": "2.4.0",
+      "execution_id": "EXEC-86f18d67",
+      "timestamp": "2026-11-28T11:28:07.509713",
+      "incident_id": "INC-3385810D",
+      "target_service_id": "SVC-02-ORDER",
+      "recommended_action": "SWITCH_HEALTHY_ENDPOINT",
+      "parameters": {
+        "route_to_replica": "AZ-B-SECONDARY"
+      },
+      "is_disruptive": false,
+      "requires_human_approval": false,
+      "approval_status": "AUTO_APPROVED",
+      "is_reversible": true,
+      "safety_invariants_verified": [
+        "Action 'SWITCH_HEALTHY_ENDPOINT' present in cryptographic allowlist.",
+        "Blast radius checked: Under bounded blast threshold.",
+        "Target service SVC-02-ORDER health check routable.",
+        "Reversibility verified: Action can be undone if verification fails."
+      ],
+      "allowlisted_policy_id": "POL-NET-02-ENDPOINT-FAILOVER"
+    },
+    "execution_result": {
+      "execution_id": "EXEC-86f18d67",
+      "incident_id": "INC-3385810D",
+      "action_taken": "SWITCH_HEALTHY_ENDPOINT",
+      "approved_by": "Chaos Simulation Safety Policy",
+      "execution_status": "SUCCESS",
+      "duration_ms": 420.0,
+      "simulated": true,
+      "metrics_before": {
+        "api_latency_ms": 2450.0,
+        "error_rate_pct": 38.5,
+        "cpu_utilization": 89.2,
+        "status": "UNHEALTHY"
+      },
+      "metrics_after": {
+        "api_latency_ms": 78.0,
+        "error_rate_pct": 0.0,
+        "cpu_utilization": 38.4,
+        "status": "HEALTHY"
+      },
+      "verification_passed": true,
+      "verification_evidence": [
+        "Latency dropped from 2450.0ms to 78.0ms.",
+        "HTTP 5xx error rate dropped from 38.5% to 0.0%.",
+        "Synthetic health probe /health returned HTTP 200 OK within 18ms."
+      ],
+      "rollback_applied": false,
+      "audit_hash": "0x213d19117c6af51d"
+    },
+    "audit_trail": [
+      "Step 1: Telemetry ingested for SVC-02-ORDER at 2026-11-28T11:28:07.383176",
+      "Step 2: Agent 1 evaluated Risk: CRITICAL (Score: 72.31), Anomaly: True",
+      "Step 3: Agent 2 diagnosed root cause: 'Inter-pod network ingress packet drop caused by misconfigured security group routing rule.' (Confidence: 44.1%)",
+      "Step 4: Agent 3 evaluated Blast Radius: 52.2/100. Callers impacted: 1",
+      "Step 5: Agent 4 recommended action: SWITCH_HEALTHY_ENDPOINT (Approval: AUTO_APPROVED)",
+      "Step 7-8: Execution SUCCESS in 420.0ms. Verification passed: True"
+    ]
+  },
+  "INC-7B61F182": {
+    "incident_id": "INC-7B61F182",
+    "created_at": "2026-11-28T11:28:14.115122",
+    "status": "VERIFIED",
+    "telemetry": {
+      "timestamp": "2026-11-28T11:28:13.418772",
+      "service_id": "SVC-04-PAYMENT",
+      "cpu_utilization": 55.0,
+      "ram_utilization": 62.0,
+      "disk_utilization": 48.0,
+      "api_latency_ms": 2850.0,
+      "network_latency_ms": 45.0,
+      "packet_loss_pct": 4.5,
+      "db_connections": 85,
+      "db_pool_utilization": 94.5,
+      "requests_per_minute": 2100.0,
+      "error_rate_pct": 12.5
+    },
+    "prediction": {
+      "agent_id": "agent-1-predictive-failure",
+      "agent_version": "2.4.0",
+      "execution_id": "EXEC-f0473abf",
+      "timestamp": "2026-11-28T11:28:14.109066",
+      "service_id": "SVC-04-PAYMENT",
+      "risk_level": "CRITICAL",
+      "risk_score": 68.95,
+      "is_anomaly": true,
+      "anomaly_score": -0.1967,
+      "failure_imminent_30m": true,
+      "confidence": 0.8578,
+      "contributing_features": {
+        "api_latency_ms": 207.48,
+        "latency_error_ratio": 48.19,
+        "requests_per_minute": 21.63,
+        "ram_utilization": 7.81,
+        "network_latency_ms": 3.89
+      },
+      "prediction_summary": "Failure risk evaluated as CRITICAL (Score: 68.95/100). Anomaly Detector: FLAGGED. Leading signals: api_latency_ms, latency_error_ratio, requests_per_minute, ram_utilization, network_latency_ms.",
+      "supported_horizon": "30-minute advance forecast window based on sustained telemetry trends"
+    },
+    "diagnosis": {
+      "agent_id": "agent-2-root-cause",
+      "agent_version": "2.4.0",
+      "execution_id": "EXEC-f0473abf",
+      "timestamp": "2026-11-28T11:28:14.115122",
+      "incident_id": "INC-7B61F182",
+      "service_id": "SVC-04-PAYMENT",
+      "probable_root_cause": "External payment gateway endpoint latency timeout and connection pool exhaustion.",
+      "confidence_score": 54.6,
+      "uncertainty_score": 45.4,
+      "ranked_candidate_causes": [
+        {
+          "rank": 1,
+          "candidate_cause": "External payment gateway endpoint latency timeout and connection pool exhaustion.",
+          "category": "HIGH_API_LATENCY",
+          "confidence_score": 34.6,
+          "historical_reference_id": "INC-001"
+        },
+        {
+          "rank": 2,
+          "candidate_cause": "Inter-pod network ingress packet drop caused by misconfigured security group routing rule.",
+          "category": "NETWORK_TIMEOUT",
+          "confidence_score": 21.7,
+          "historical_reference_id": "INC-006"
+        },
+        {
+          "rank": 3,
+          "candidate_cause": "Uncaught JSON parsing exception in webhook deserializer following upstream schema update.",
+          "category": "HTTP_500_ERROR_SPIKE",
+          "confidence_score": 21.6,
+          "historical_reference_id": "INC-002"
+        },
+        {
+          "rank": 4,
+          "candidate_cause": "Stale event listener accumulation in websocket dispatch channel preventing socket release.",
+          "category": "MEMORY_LEAK_OOM",
+          "confidence_score": 19.6,
+          "historical_reference_id": "INC-005"
+        },
+        {
+          "rank": 5,
+          "candidate_cause": "Flash campaign traffic surge exceeding provisioned ingress connection limits.",
+          "category": "SUDDEN_TRAFFIC_SPIKE",
+          "confidence_score": 14.0,
+          "historical_reference_id": "INC-007"
+        }
+      ],
+      "historical_matches": [
+        {
+          "incident_id": "INC-001",
+          "similarity_score": 0.3459,
+          "failure_category": "HIGH_API_LATENCY",
+          "verified_root_cause": "External payment gateway endpoint latency timeout and connection pool exhaustion.",
+          "recovery_outcome": "RECOVERED_CIRCUIT_BREAKER"
+        },
+        {
+          "incident_id": "INC-006",
+          "similarity_score": 0.2167,
+          "failure_category": "NETWORK_TIMEOUT",
+          "verified_root_cause": "Inter-pod network ingress packet drop caused by misconfigured security group routing rule.",
+          "recovery_outcome": "RECOVERED_ENDPOINT_SWITCH"
+        },
+        {
+          "incident_id": "INC-002",
+          "similarity_score": 0.2163,
+          "failure_category": "HTTP_500_ERROR_SPIKE",
+          "verified_root_cause": "Uncaught JSON parsing exception in webhook deserializer following upstream schema update.",
+          "recovery_outcome": "RECOVERED_ROLLBACK"
+        },
+        {
+          "incident_id": "INC-005",
+          "similarity_score": 0.1957,
+          "failure_category": "MEMORY_LEAK_OOM",
+          "verified_root_cause": "Stale event listener accumulation in websocket dispatch channel preventing socket release.",
+          "recovery_outcome": "RECOVERED_RECYCLE_CONNECTIONS"
+        },
+        {
+          "incident_id": "INC-007",
+          "similarity_score": 0.1395,
+          "failure_category": "SUDDEN_TRAFFIC_SPIKE",
+          "verified_root_cause": "Flash campaign traffic surge exceeding provisioned ingress connection limits.",
+          "recovery_outcome": "RECOVERED_SCALE_REPLICAS"
+        }
+      ],
+      "telemetry_evidence": [
+        "API response latency elevated to 2850ms (threshold: 400ms).",
+        "HTTP 5xx error rate spiked to 12.5%.",
+        "Database connection pool saturated at 94.5%."
+      ],
+      "contradictory_evidence": [
+        "CPU utilization is nominal at 55.0%; compute exhaustion unlikely."
+      ],
+      "investigation_recommendations": [
+        "Cross-reference telemetry against historical incident INC-001.",
+        "Check socket hold-time and thread state on target SVC-04-PAYMENT.",
+        "Evaluate candidate recovery policy before executing disruptive mutations."
+      ]
+    },
+    "impact": {
+      "agent_id": "agent-3-dependency-intelligence",
+      "agent_version": "2.4.0",
+      "execution_id": "EXEC-f0473abf",
+      "timestamp": "2026-11-28T11:28:14.115122",
+      "root_service_id": "SVC-04-PAYMENT",
+      "blast_radius_index": 67.4,
+      "directly_affected_services": [
+        "SVC-02-ORDER"
+      ],
+      "indirectly_affected_services": [
+        "SVC-05-NOTIFICATION"
+      ],
+      "cascading_failure_paths": [
+        [
+          "SVC-02-ORDER",
+          "SVC-04-PAYMENT"
+        ],
+        [
+          "SVC-05-NOTIFICATION",
+          "SVC-02-ORDER",
+          "SVC-04-PAYMENT"
+        ]
+      ],
+      "has_circular_dependencies": false,
+      "service_centrality_ranks": {
+        "SVC-01-USER": 0.2053,
+        "SVC-02-ORDER": 0.2492,
+        "SVC-03-INVENTORY": 0.2053,
+        "SVC-04-PAYMENT": 0.2053,
+        "SVC-05-NOTIFICATION": 0.1347
+      },
+      "proposed_recovery_ordering": [
+        "SVC-04-PAYMENT",
+        "SVC-02-ORDER",
+        "SVC-05-NOTIFICATION"
+      ],
+      "graph_metrics": {
+        "total_nodes": 5,
+        "total_edges": 4,
+        "in_degree": 1,
+        "out_degree": 0,
+        "betweenness": 0.0
+      }
+    },
+    "recovery_plan": {
+      "agent_id": "agent-4-autonomous-recovery",
+      "agent_version": "2.4.0",
+      "execution_id": "EXEC-f0473abf",
+      "timestamp": "2026-11-28T11:28:14.115122",
+      "incident_id": "INC-7B61F182",
+      "target_service_id": "SVC-04-PAYMENT",
+      "recommended_action": "ENABLE_CIRCUIT_BREAKER",
+      "parameters": {
+        "timeout_ms": 500,
+        "trip_threshold": 5,
+        "fallback_mode": "DEGRADED_CACHE"
+      },
+      "is_disruptive": false,
+      "requires_human_approval": false,
+      "approval_status": "AUTO_APPROVED",
+      "is_reversible": true,
+      "safety_invariants_verified": [
+        "Action 'ENABLE_CIRCUIT_BREAKER' present in cryptographic allowlist.",
+        "Blast radius checked: Under bounded blast threshold.",
+        "Target service SVC-04-PAYMENT health check routable.",
+        "Reversibility verified: Action can be undone if verification fails."
+      ],
+      "allowlisted_policy_id": "POL-NET-01-CIRCUIT"
+    },
+    "execution_result": {
+      "execution_id": "EXEC-f0473abf",
+      "incident_id": "INC-7B61F182",
+      "action_taken": "ENABLE_CIRCUIT_BREAKER",
+      "approved_by": "Chaos Simulation Safety Policy",
+      "execution_status": "SUCCESS",
+      "duration_ms": 420.0,
+      "simulated": true,
+      "metrics_before": {
+        "api_latency_ms": 2450.0,
+        "error_rate_pct": 38.5,
+        "cpu_utilization": 89.2,
+        "status": "UNHEALTHY"
+      },
+      "metrics_after": {
+        "api_latency_ms": 78.0,
+        "error_rate_pct": 0.0,
+        "cpu_utilization": 38.4,
+        "status": "HEALTHY"
+      },
+      "verification_passed": true,
+      "verification_evidence": [
+        "Latency dropped from 2450.0ms to 78.0ms.",
+        "HTTP 5xx error rate dropped from 38.5% to 0.0%.",
+        "Synthetic health probe /health returned HTTP 200 OK within 18ms."
+      ],
+      "rollback_applied": false,
+      "audit_hash": "0x92c84f083a376a56"
+    },
+    "audit_trail": [
+      "Step 1: Telemetry ingested for SVC-04-PAYMENT at 2026-11-28T11:28:13.418772",
+      "Step 2: Agent 1 evaluated Risk: CRITICAL (Score: 68.95), Anomaly: True",
+      "Step 3: Agent 2 diagnosed root cause: 'External payment gateway endpoint latency timeout and connection pool exhaustion.' (Confidence: 54.6%)",
+      "Step 4: Agent 3 evaluated Blast Radius: 67.4/100. Callers impacted: 1",
+      "Step 5: Agent 4 recommended action: ENABLE_CIRCUIT_BREAKER (Approval: AUTO_APPROVED)",
+      "Step 7-8: Execution SUCCESS in 420.0ms. Verification passed: True"
+    ]
+  },
+  "INC-63AF8F92": {
+    "incident_id": "INC-63AF8F92",
+    "created_at": "2026-11-28T11:33:39.809239",
+    "status": "RECOVERY_PROPOSED",
+    "telemetry": {
+      "timestamp": "2026-11-28T11:33:39.698325",
+      "service_id": "SVC-02-ORDER",
+      "cpu_utilization": 78.0,
+      "ram_utilization": 99.8,
+      "disk_utilization": 58.0,
+      "api_latency_ms": 1800.0,
+      "network_latency_ms": 65.0,
+      "packet_loss_pct": 14.2,
+      "db_connections": 90,
+      "db_pool_utilization": 88.0,
+      "requests_per_minute": 1400.0,
+      "error_rate_pct": 88.5
+    },
+    "prediction": {
+      "agent_id": "agent-1-predictive-failure",
+      "agent_version": "2.4.0",
+      "execution_id": "EXEC-8b36e15d",
+      "timestamp": "2026-11-28T11:33:39.802082",
+      "service_id": "SVC-02-ORDER",
+      "risk_level": "CRITICAL",
+      "risk_score": 72.17,
+      "is_anomaly": true,
+      "anomaly_score": -0.2005,
+      "failure_imminent_30m": true,
+      "confidence": 0.9023,
+      "contributing_features": {
+        "latency_error_ratio": 214.02,
+        "api_latency_ms": 131.04,
+        "requests_per_minute": 14.42,
+        "ram_utilization": 12.56,
+        "error_rate_pct": 8.47
+      },
+      "prediction_summary": "Failure risk evaluated as CRITICAL (Score: 72.17/100). Anomaly Detector: FLAGGED. Leading signals: latency_error_ratio, api_latency_ms, requests_per_minute, ram_utilization, error_rate_pct.",
+      "supported_horizon": "30-minute advance forecast window based on sustained telemetry trends"
+    },
+    "diagnosis": {
+      "agent_id": "agent-2-root-cause",
+      "agent_version": "2.4.0",
+      "execution_id": "EXEC-8b36e15d",
+      "timestamp": "2026-11-28T11:33:39.808273",
+      "incident_id": "INC-63AF8F92",
+      "service_id": "SVC-02-ORDER",
+      "probable_root_cause": "Kubernetes OOMKilled signal triggered by unbounded product catalog cache growth.",
+      "confidence_score": 48.6,
+      "uncertainty_score": 51.4,
+      "ranked_candidate_causes": [
+        {
+          "rank": 1,
+          "candidate_cause": "Kubernetes OOMKilled signal triggered by unbounded product catalog cache growth.",
+          "category": "SERVICE_INSTANCE_CRASH",
+          "confidence_score": 28.6,
+          "historical_reference_id": "INC-003"
+        },
+        {
+          "rank": 2,
+          "candidate_cause": "Stale event listener accumulation in websocket dispatch channel preventing socket release.",
+          "category": "MEMORY_LEAK_OOM",
+          "confidence_score": 24.6,
+          "historical_reference_id": "INC-005"
+        },
+        {
+          "rank": 3,
+          "candidate_cause": "Uncaught JSON parsing exception in webhook deserializer following upstream schema update.",
+          "category": "HTTP_500_ERROR_SPIKE",
+          "confidence_score": 20.9,
+          "historical_reference_id": "INC-002"
+        },
+        {
+          "rank": 4,
+          "candidate_cause": "External payment gateway endpoint latency timeout and connection pool exhaustion.",
+          "category": "HIGH_API_LATENCY",
+          "confidence_score": 16.6,
+          "historical_reference_id": "INC-001"
+        },
+        {
+          "rank": 5,
+          "candidate_cause": "Flash campaign traffic surge exceeding provisioned ingress connection limits.",
+          "category": "SUDDEN_TRAFFIC_SPIKE",
+          "confidence_score": 14.9,
+          "historical_reference_id": "INC-007"
+        }
+      ],
+      "historical_matches": [
+        {
+          "incident_id": "INC-003",
+          "similarity_score": 0.2859,
+          "failure_category": "SERVICE_INSTANCE_CRASH",
+          "verified_root_cause": "Kubernetes OOMKilled signal triggered by unbounded product catalog cache growth.",
+          "recovery_outcome": "RECOVERED_RESTART"
+        },
+        {
+          "incident_id": "INC-005",
+          "similarity_score": 0.2461,
+          "failure_category": "MEMORY_LEAK_OOM",
+          "verified_root_cause": "Stale event listener accumulation in websocket dispatch channel preventing socket release.",
+          "recovery_outcome": "RECOVERED_RECYCLE_CONNECTIONS"
+        },
+        {
+          "incident_id": "INC-002",
+          "similarity_score": 0.2088,
+          "failure_category": "HTTP_500_ERROR_SPIKE",
+          "verified_root_cause": "Uncaught JSON parsing exception in webhook deserializer following upstream schema update.",
+          "recovery_outcome": "RECOVERED_ROLLBACK"
+        },
+        {
+          "incident_id": "INC-001",
+          "similarity_score": 0.1664,
+          "failure_category": "HIGH_API_LATENCY",
+          "verified_root_cause": "External payment gateway endpoint latency timeout and connection pool exhaustion.",
+          "recovery_outcome": "RECOVERED_CIRCUIT_BREAKER"
+        },
+        {
+          "incident_id": "INC-007",
+          "similarity_score": 0.1488,
+          "failure_category": "SUDDEN_TRAFFIC_SPIKE",
+          "verified_root_cause": "Flash campaign traffic surge exceeding provisioned ingress connection limits.",
+          "recovery_outcome": "RECOVERED_SCALE_REPLICAS"
+        }
+      ],
+      "telemetry_evidence": [
+        "API response latency elevated to 1800ms (threshold: 400ms).",
+        "HTTP 5xx error rate spiked to 88.5%.",
+        "Database connection pool saturated at 88.0%.",
+        "Resident memory working set saturated at 99.8%."
+      ],
+      "contradictory_evidence": [
+        "CPU utilization is nominal at 78.0%; compute exhaustion unlikely."
+      ],
+      "investigation_recommendations": [
+        "Cross-reference telemetry against historical incident INC-003.",
+        "Check socket hold-time and thread state on target SVC-02-ORDER.",
+        "Evaluate candidate recovery policy before executing disruptive mutations."
+      ]
+    },
+    "impact": {
+      "agent_id": "agent-3-dependency-intelligence",
+      "agent_version": "2.4.0",
+      "execution_id": "EXEC-8b36e15d",
+      "timestamp": "2026-11-28T11:33:39.809239",
+      "root_service_id": "SVC-02-ORDER",
+      "blast_radius_index": 52.2,
+      "directly_affected_services": [
+        "SVC-05-NOTIFICATION"
+      ],
+      "indirectly_affected_services": [],
+      "cascading_failure_paths": [
+        [
+          "SVC-05-NOTIFICATION",
+          "SVC-02-ORDER"
+        ]
+      ],
+      "has_circular_dependencies": false,
+      "service_centrality_ranks": {
+        "SVC-01-USER": 0.2053,
+        "SVC-02-ORDER": 0.2492,
+        "SVC-03-INVENTORY": 0.2053,
+        "SVC-04-PAYMENT": 0.2053,
+        "SVC-05-NOTIFICATION": 0.1347
+      },
+      "proposed_recovery_ordering": [
+        "SVC-02-ORDER",
+        "SVC-05-NOTIFICATION"
+      ],
+      "graph_metrics": {
+        "total_nodes": 5,
+        "total_edges": 4,
+        "in_degree": 1,
+        "out_degree": 3,
+        "betweenness": 0.25
+      }
+    },
+    "recovery_plan": {
+      "agent_id": "agent-4-autonomous-recovery",
+      "agent_version": "2.4.0",
+      "execution_id": "EXEC-8b36e15d",
+      "timestamp": "2026-11-28T11:33:39.809239",
+      "incident_id": "INC-63AF8F92",
+      "target_service_id": "SVC-02-ORDER",
+      "recommended_action": "RESTART_INSTANCE",
+      "parameters": {
+        "drain_timeout_s": 30,
+        "graceful": true
+      },
+      "is_disruptive": true,
+      "requires_human_approval": true,
+      "approval_status": "PENDING",
+      "is_reversible": true,
+      "safety_invariants_verified": [
+        "Action 'RESTART_INSTANCE' present in cryptographic allowlist.",
+        "Blast radius checked: Under bounded blast threshold.",
+        "Target service SVC-02-ORDER health check routable.",
+        "Reversibility verified: Action can be undone if verification fails."
+      ],
+      "allowlisted_policy_id": "POL-K8S-02-POD-RESTART"
+    },
+    "execution_result": null,
+    "audit_trail": [
+      "Step 1: Telemetry ingested for SVC-02-ORDER at 2026-11-28T11:33:39.698325",
+      "Step 2: Agent 1 evaluated Risk: CRITICAL (Score: 72.17), Anomaly: True",
+      "Step 3: Agent 2 diagnosed root cause: 'Kubernetes OOMKilled signal triggered by unbounded product catalog cache growth.' (Confidence: 48.6%)",
+      "Step 4: Agent 3 evaluated Blast Radius: 52.2/100. Callers impacted: 1",
+      "Step 5: Agent 4 recommended action: RESTART_INSTANCE (Approval: PENDING)",
+      "Step 6: Paused execution awaiting manual human-in-the-loop authorization."
+    ]
+  },
+  "INC-6A317E33": {
+    "incident_id": "INC-6A317E33",
+    "created_at": "2026-11-28T11:37:18.413991",
+    "status": "VERIFIED",
+    "telemetry": {
+      "timestamp": "2026-11-28T11:37:18.299933",
+      "service_id": "SVC-04-PAYMENT",
+      "cpu_utilization": 55.0,
+      "ram_utilization": 62.0,
+      "disk_utilization": 48.0,
+      "api_latency_ms": 2850.0,
+      "network_latency_ms": 45.0,
+      "packet_loss_pct": 4.5,
+      "db_connections": 85,
+      "db_pool_utilization": 94.5,
+      "requests_per_minute": 2100.0,
+      "error_rate_pct": 12.5
+    },
+    "prediction": {
+      "agent_id": "agent-1-predictive-failure",
+      "agent_version": "2.4.0",
+      "execution_id": "EXEC-defa90e7",
+      "timestamp": "2026-11-28T11:37:18.408970",
+      "service_id": "SVC-04-PAYMENT",
+      "risk_level": "CRITICAL",
+      "risk_score": 68.95,
+      "is_anomaly": true,
+      "anomaly_score": -0.1967,
+      "failure_imminent_30m": true,
+      "confidence": 0.8578,
+      "contributing_features": {
+        "api_latency_ms": 207.48,
+        "latency_error_ratio": 48.19,
+        "requests_per_minute": 21.63,
+        "ram_utilization": 7.81,
+        "network_latency_ms": 3.89
+      },
+      "prediction_summary": "Failure risk evaluated as CRITICAL (Score: 68.95/100). Anomaly Detector: FLAGGED. Leading signals: api_latency_ms, latency_error_ratio, requests_per_minute, ram_utilization, network_latency_ms.",
+      "supported_horizon": "30-minute advance forecast window based on sustained telemetry trends"
+    },
+    "diagnosis": {
+      "agent_id": "agent-2-root-cause",
+      "agent_version": "2.4.0",
+      "execution_id": "EXEC-defa90e7",
+      "timestamp": "2026-11-28T11:37:18.413991",
+      "incident_id": "INC-6A317E33",
+      "service_id": "SVC-04-PAYMENT",
+      "probable_root_cause": "External payment gateway endpoint latency timeout and connection pool exhaustion.",
+      "confidence_score": 54.6,
+      "uncertainty_score": 45.4,
+      "ranked_candidate_causes": [
+        {
+          "rank": 1,
+          "candidate_cause": "External payment gateway endpoint latency timeout and connection pool exhaustion.",
+          "category": "HIGH_API_LATENCY",
+          "confidence_score": 34.6,
+          "historical_reference_id": "INC-001"
+        },
+        {
+          "rank": 2,
+          "candidate_cause": "Inter-pod network ingress packet drop caused by misconfigured security group routing rule.",
+          "category": "NETWORK_TIMEOUT",
+          "confidence_score": 21.7,
+          "historical_reference_id": "INC-006"
+        },
+        {
+          "rank": 3,
+          "candidate_cause": "Uncaught JSON parsing exception in webhook deserializer following upstream schema update.",
+          "category": "HTTP_500_ERROR_SPIKE",
+          "confidence_score": 21.6,
+          "historical_reference_id": "INC-002"
+        },
+        {
+          "rank": 4,
+          "candidate_cause": "Stale event listener accumulation in websocket dispatch channel preventing socket release.",
+          "category": "MEMORY_LEAK_OOM",
+          "confidence_score": 19.6,
+          "historical_reference_id": "INC-005"
+        },
+        {
+          "rank": 5,
+          "candidate_cause": "Flash campaign traffic surge exceeding provisioned ingress connection limits.",
+          "category": "SUDDEN_TRAFFIC_SPIKE",
+          "confidence_score": 14.0,
+          "historical_reference_id": "INC-007"
+        }
+      ],
+      "historical_matches": [
+        {
+          "incident_id": "INC-001",
+          "similarity_score": 0.3459,
+          "failure_category": "HIGH_API_LATENCY",
+          "verified_root_cause": "External payment gateway endpoint latency timeout and connection pool exhaustion.",
+          "recovery_outcome": "RECOVERED_CIRCUIT_BREAKER"
+        },
+        {
+          "incident_id": "INC-006",
+          "similarity_score": 0.2167,
+          "failure_category": "NETWORK_TIMEOUT",
+          "verified_root_cause": "Inter-pod network ingress packet drop caused by misconfigured security group routing rule.",
+          "recovery_outcome": "RECOVERED_ENDPOINT_SWITCH"
+        },
+        {
+          "incident_id": "INC-002",
+          "similarity_score": 0.2163,
+          "failure_category": "HTTP_500_ERROR_SPIKE",
+          "verified_root_cause": "Uncaught JSON parsing exception in webhook deserializer following upstream schema update.",
+          "recovery_outcome": "RECOVERED_ROLLBACK"
+        },
+        {
+          "incident_id": "INC-005",
+          "similarity_score": 0.1957,
+          "failure_category": "MEMORY_LEAK_OOM",
+          "verified_root_cause": "Stale event listener accumulation in websocket dispatch channel preventing socket release.",
+          "recovery_outcome": "RECOVERED_RECYCLE_CONNECTIONS"
+        },
+        {
+          "incident_id": "INC-007",
+          "similarity_score": 0.1395,
+          "failure_category": "SUDDEN_TRAFFIC_SPIKE",
+          "verified_root_cause": "Flash campaign traffic surge exceeding provisioned ingress connection limits.",
+          "recovery_outcome": "RECOVERED_SCALE_REPLICAS"
+        }
+      ],
+      "telemetry_evidence": [
+        "API response latency elevated to 2850ms (threshold: 400ms).",
+        "HTTP 5xx error rate spiked to 12.5%.",
+        "Database connection pool saturated at 94.5%."
+      ],
+      "contradictory_evidence": [
+        "CPU utilization is nominal at 55.0%; compute exhaustion unlikely."
+      ],
+      "investigation_recommendations": [
+        "Cross-reference telemetry against historical incident INC-001.",
+        "Check socket hold-time and thread state on target SVC-04-PAYMENT.",
+        "Evaluate candidate recovery policy before executing disruptive mutations."
+      ]
+    },
+    "impact": {
+      "agent_id": "agent-3-dependency-intelligence",
+      "agent_version": "2.4.0",
+      "execution_id": "EXEC-defa90e7",
+      "timestamp": "2026-11-28T11:37:18.413991",
+      "root_service_id": "SVC-04-PAYMENT",
+      "blast_radius_index": 67.4,
+      "directly_affected_services": [
+        "SVC-02-ORDER"
+      ],
+      "indirectly_affected_services": [
+        "SVC-05-NOTIFICATION"
+      ],
+      "cascading_failure_paths": [
+        [
+          "SVC-02-ORDER",
+          "SVC-04-PAYMENT"
+        ],
+        [
+          "SVC-05-NOTIFICATION",
+          "SVC-02-ORDER",
+          "SVC-04-PAYMENT"
+        ]
+      ],
+      "has_circular_dependencies": false,
+      "service_centrality_ranks": {
+        "SVC-01-USER": 0.2053,
+        "SVC-02-ORDER": 0.2492,
+        "SVC-03-INVENTORY": 0.2053,
+        "SVC-04-PAYMENT": 0.2053,
+        "SVC-05-NOTIFICATION": 0.1347
+      },
+      "proposed_recovery_ordering": [
+        "SVC-04-PAYMENT",
+        "SVC-02-ORDER",
+        "SVC-05-NOTIFICATION"
+      ],
+      "graph_metrics": {
+        "total_nodes": 5,
+        "total_edges": 4,
+        "in_degree": 1,
+        "out_degree": 0,
+        "betweenness": 0.0
+      }
+    },
+    "recovery_plan": {
+      "agent_id": "agent-4-autonomous-recovery",
+      "agent_version": "2.4.0",
+      "execution_id": "EXEC-defa90e7",
+      "timestamp": "2026-11-28T11:37:18.413991",
+      "incident_id": "INC-6A317E33",
+      "target_service_id": "SVC-04-PAYMENT",
+      "recommended_action": "ENABLE_CIRCUIT_BREAKER",
+      "parameters": {
+        "timeout_ms": 500,
+        "trip_threshold": 5,
+        "fallback_mode": "DEGRADED_CACHE"
+      },
+      "is_disruptive": false,
+      "requires_human_approval": false,
+      "approval_status": "APPROVED",
+      "is_reversible": true,
+      "safety_invariants_verified": [
+        "Action 'ENABLE_CIRCUIT_BREAKER' present in cryptographic allowlist.",
+        "Blast radius checked: Under bounded blast threshold.",
+        "Target service SVC-04-PAYMENT health check routable.",
+        "Reversibility verified: Action can be undone if verification fails."
+      ],
+      "allowlisted_policy_id": "POL-NET-01-CIRCUIT"
+    },
+    "execution_result": {
+      "execution_id": "EXEC-defa90e7",
+      "incident_id": "INC-6A317E33",
+      "action_taken": "ENABLE_CIRCUIT_BREAKER",
+      "approved_by": "Operator (Simulation Lab UI)",
+      "execution_status": "SUCCESS",
+      "duration_ms": 420.0,
+      "simulated": true,
+      "metrics_before": {
+        "api_latency_ms": 2450.0,
+        "error_rate_pct": 38.5,
+        "cpu_utilization": 89.2,
+        "status": "UNHEALTHY"
+      },
+      "metrics_after": {
+        "api_latency_ms": 78.0,
+        "error_rate_pct": 0.0,
+        "cpu_utilization": 38.4,
+        "status": "HEALTHY"
+      },
+      "verification_passed": true,
+      "verification_evidence": [
+        "Latency dropped from 2450.0ms to 78.0ms.",
+        "HTTP 5xx error rate dropped from 38.5% to 0.0%.",
+        "Synthetic health probe /health returned HTTP 200 OK within 18ms."
+      ],
+      "rollback_applied": false,
+      "audit_hash": "0x5c69a9272ceb82c8"
+    },
+    "audit_trail": [
+      "Step 1: Telemetry ingested for SVC-04-PAYMENT at 2026-11-28T11:37:18.299933",
+      "Step 2: Agent 1 evaluated Risk: CRITICAL (Score: 68.95), Anomaly: True",
+      "Step 3: Agent 2 diagnosed root cause: 'External payment gateway endpoint latency timeout and connection pool exhaustion.' (Confidence: 54.6%)",
+      "Step 4: Agent 3 evaluated Blast Radius: 67.4/100. Callers impacted: 1",
+      "Step 5: Agent 4 recommended action: ENABLE_CIRCUIT_BREAKER (Approval: AUTO_APPROVED)",
+      "Approved and executed by Operator (Simulation Lab UI): Status SUCCESS"
+    ]
+  },
+  "INC-A9D154CB": {
+    "incident_id": "INC-A9D154CB",
+    "created_at": "2026-11-28T11:37:59.687729",
+    "status": "VERIFIED",
+    "telemetry": {
+      "timestamp": "2026-11-28T11:37:59.524942",
+      "service_id": "SVC-03-INVENTORY",
+      "cpu_utilization": 78.0,
+      "ram_utilization": 99.8,
+      "disk_utilization": 58.0,
+      "api_latency_ms": 1800.0,
+      "network_latency_ms": 65.0,
+      "packet_loss_pct": 14.2,
+      "db_connections": 90,
+      "db_pool_utilization": 88.0,
+      "requests_per_minute": 1400.0,
+      "error_rate_pct": 88.5
+    },
+    "prediction": {
+      "agent_id": "agent-1-predictive-failure",
+      "agent_version": "2.4.0",
+      "execution_id": "EXEC-abead678",
+      "timestamp": "2026-11-28T11:37:59.682836",
+      "service_id": "SVC-03-INVENTORY",
+      "risk_level": "CRITICAL",
+      "risk_score": 70.55,
+      "is_anomaly": true,
+      "anomaly_score": -0.1931,
+      "failure_imminent_30m": true,
+      "confidence": 0.8823,
+      "contributing_features": {
+        "latency_error_ratio": 214.02,
+        "api_latency_ms": 131.04,
+        "requests_per_minute": 14.42,
+        "ram_utilization": 12.56,
+        "error_rate_pct": 8.47
+      },
+      "prediction_summary": "Failure risk evaluated as CRITICAL (Score: 70.55/100). Anomaly Detector: FLAGGED. Leading signals: latency_error_ratio, api_latency_ms, requests_per_minute, ram_utilization, error_rate_pct.",
+      "supported_horizon": "30-minute advance forecast window based on sustained telemetry trends"
+    },
+    "diagnosis": {
+      "agent_id": "agent-2-root-cause",
+      "agent_version": "2.4.0",
+      "execution_id": "EXEC-abead678",
+      "timestamp": "2026-11-28T11:37:59.686365",
+      "incident_id": "INC-A9D154CB",
+      "service_id": "SVC-03-INVENTORY",
+      "probable_root_cause": "Kubernetes OOMKilled signal triggered by unbounded product catalog cache growth.",
+      "confidence_score": 52.7,
+      "uncertainty_score": 47.3,
+      "ranked_candidate_causes": [
+        {
+          "rank": 1,
+          "candidate_cause": "Kubernetes OOMKilled signal triggered by unbounded product catalog cache growth.",
+          "category": "SERVICE_INSTANCE_CRASH",
+          "confidence_score": 32.7,
+          "historical_reference_id": "INC-003"
+        },
+        {
+          "rank": 2,
+          "candidate_cause": "Stale event listener accumulation in websocket dispatch channel preventing socket release.",
+          "category": "MEMORY_LEAK_OOM",
+          "confidence_score": 24.5,
+          "historical_reference_id": "INC-005"
+        },
+        {
+          "rank": 3,
+          "candidate_cause": "Uncaught JSON parsing exception in webhook deserializer following upstream schema update.",
+          "category": "HTTP_500_ERROR_SPIKE",
+          "confidence_score": 20.8,
+          "historical_reference_id": "INC-002"
+        },
+        {
+          "rank": 4,
+          "candidate_cause": "External payment gateway endpoint latency timeout and connection pool exhaustion.",
+          "category": "HIGH_API_LATENCY",
+          "confidence_score": 16.6,
+          "historical_reference_id": "INC-001"
+        },
+        {
+          "rank": 5,
+          "candidate_cause": "Flash campaign traffic surge exceeding provisioned ingress connection limits.",
+          "category": "SUDDEN_TRAFFIC_SPIKE",
+          "confidence_score": 12.0,
+          "historical_reference_id": "INC-007"
+        }
+      ],
+      "historical_matches": [
+        {
+          "incident_id": "INC-003",
+          "similarity_score": 0.3267,
+          "failure_category": "SERVICE_INSTANCE_CRASH",
+          "verified_root_cause": "Kubernetes OOMKilled signal triggered by unbounded product catalog cache growth.",
+          "recovery_outcome": "RECOVERED_RESTART"
+        },
+        {
+          "incident_id": "INC-005",
+          "similarity_score": 0.2449,
+          "failure_category": "MEMORY_LEAK_OOM",
+          "verified_root_cause": "Stale event listener accumulation in websocket dispatch channel preventing socket release.",
+          "recovery_outcome": "RECOVERED_RECYCLE_CONNECTIONS"
+        },
+        {
+          "incident_id": "INC-002",
+          "similarity_score": 0.2078,
+          "failure_category": "HTTP_500_ERROR_SPIKE",
+          "verified_root_cause": "Uncaught JSON parsing exception in webhook deserializer following upstream schema update.",
+          "recovery_outcome": "RECOVERED_ROLLBACK"
+        },
+        {
+          "incident_id": "INC-001",
+          "similarity_score": 0.1656,
+          "failure_category": "HIGH_API_LATENCY",
+          "verified_root_cause": "External payment gateway endpoint latency timeout and connection pool exhaustion.",
+          "recovery_outcome": "RECOVERED_CIRCUIT_BREAKER"
+        },
+        {
+          "incident_id": "INC-007",
+          "similarity_score": 0.1199,
+          "failure_category": "SUDDEN_TRAFFIC_SPIKE",
+          "verified_root_cause": "Flash campaign traffic surge exceeding provisioned ingress connection limits.",
+          "recovery_outcome": "RECOVERED_SCALE_REPLICAS"
+        }
+      ],
+      "telemetry_evidence": [
+        "API response latency elevated to 1800ms (threshold: 400ms).",
+        "HTTP 5xx error rate spiked to 88.5%.",
+        "Database connection pool saturated at 88.0%.",
+        "Resident memory working set saturated at 99.8%."
+      ],
+      "contradictory_evidence": [
+        "CPU utilization is nominal at 78.0%; compute exhaustion unlikely."
+      ],
+      "investigation_recommendations": [
+        "Cross-reference telemetry against historical incident INC-003.",
+        "Check socket hold-time and thread state on target SVC-03-INVENTORY.",
+        "Evaluate candidate recovery policy before executing disruptive mutations."
+      ]
+    },
+    "impact": {
+      "agent_id": "agent-3-dependency-intelligence",
+      "agent_version": "2.4.0",
+      "execution_id": "EXEC-abead678",
+      "timestamp": "2026-11-28T11:37:59.687729",
+      "root_service_id": "SVC-03-INVENTORY",
+      "blast_radius_index": 67.4,
+      "directly_affected_services": [
+        "SVC-02-ORDER"
+      ],
+      "indirectly_affected_services": [
+        "SVC-05-NOTIFICATION"
+      ],
+      "cascading_failure_paths": [
+        [
+          "SVC-02-ORDER",
+          "SVC-03-INVENTORY"
+        ],
+        [
+          "SVC-05-NOTIFICATION",
+          "SVC-02-ORDER",
+          "SVC-03-INVENTORY"
+        ]
+      ],
+      "has_circular_dependencies": false,
+      "service_centrality_ranks": {
+        "SVC-01-USER": 0.2053,
+        "SVC-02-ORDER": 0.2492,
+        "SVC-03-INVENTORY": 0.2053,
+        "SVC-04-PAYMENT": 0.2053,
+        "SVC-05-NOTIFICATION": 0.1347
+      },
+      "proposed_recovery_ordering": [
+        "SVC-03-INVENTORY",
+        "SVC-02-ORDER",
+        "SVC-05-NOTIFICATION"
+      ],
+      "graph_metrics": {
+        "total_nodes": 5,
+        "total_edges": 4,
+        "in_degree": 1,
+        "out_degree": 0,
+        "betweenness": 0.0
+      }
+    },
+    "recovery_plan": {
+      "agent_id": "agent-4-autonomous-recovery",
+      "agent_version": "2.4.0",
+      "execution_id": "EXEC-abead678",
+      "timestamp": "2026-11-28T11:37:59.687729",
+      "incident_id": "INC-A9D154CB",
+      "target_service_id": "SVC-03-INVENTORY",
+      "recommended_action": "RESTART_INSTANCE",
+      "parameters": {
+        "drain_timeout_s": 30,
+        "graceful": true
+      },
+      "is_disruptive": true,
+      "requires_human_approval": true,
+      "approval_status": "APPROVED",
+      "is_reversible": true,
+      "safety_invariants_verified": [
+        "Action 'RESTART_INSTANCE' present in cryptographic allowlist.",
+        "Blast radius checked: Under bounded blast threshold.",
+        "Target service SVC-03-INVENTORY health check routable.",
+        "Reversibility verified: Action can be undone if verification fails."
+      ],
+      "allowlisted_policy_id": "POL-K8S-02-POD-RESTART"
+    },
+    "execution_result": {
+      "execution_id": "EXEC-abead678",
+      "incident_id": "INC-A9D154CB",
+      "action_taken": "RESTART_INSTANCE",
+      "approved_by": "Operator (Simulation Lab UI)",
+      "execution_status": "SUCCESS",
+      "duration_ms": 420.0,
+      "simulated": true,
+      "metrics_before": {
+        "api_latency_ms": 2450.0,
+        "error_rate_pct": 38.5,
+        "cpu_utilization": 89.2,
+        "status": "UNHEALTHY"
+      },
+      "metrics_after": {
+        "api_latency_ms": 78.0,
+        "error_rate_pct": 0.0,
+        "cpu_utilization": 38.4,
+        "status": "HEALTHY"
+      },
+      "verification_passed": true,
+      "verification_evidence": [
+        "Latency dropped from 2450.0ms to 78.0ms.",
+        "HTTP 5xx error rate dropped from 38.5% to 0.0%.",
+        "Synthetic health probe /health returned HTTP 200 OK within 18ms."
+      ],
+      "rollback_applied": false,
+      "audit_hash": "0xde7520142861f613"
+    },
+    "audit_trail": [
+      "Step 1: Telemetry ingested for SVC-03-INVENTORY at 2026-11-28T11:37:59.524942",
+      "Step 2: Agent 1 evaluated Risk: CRITICAL (Score: 70.55), Anomaly: True",
+      "Step 3: Agent 2 diagnosed root cause: 'Kubernetes OOMKilled signal triggered by unbounded product catalog cache growth.' (Confidence: 52.7%)",
+      "Step 4: Agent 3 evaluated Blast Radius: 67.4/100. Callers impacted: 1",
+      "Step 5: Agent 4 recommended action: RESTART_INSTANCE (Approval: PENDING)",
+      "Approved and executed by Operator (Simulation Lab UI): Status SUCCESS"
+    ]
   }
 }
