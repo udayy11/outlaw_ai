@@ -1,0 +1,57 @@
+<?xml version='1.0' encoding='utf-8'?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://graphml.graphdrawing.org/xmlns http://graphml.graphdrawing.org/xmlns/1.0/graphml.xsd">
+  <key id="d5" for="edge" attr.name="sync" attr.type="boolean" />
+  <key id="d4" for="edge" attr.name="type" attr.type="string" />
+  <key id="d3" for="node" attr.name="port" attr.type="long" />
+  <key id="d2" for="node" attr.name="criticality" attr.type="double" />
+  <key id="d1" for="node" attr.name="tier" attr.type="string" />
+  <key id="d0" for="node" attr.name="name" attr.type="string" />
+  <graph edgedefault="directed">
+    <node id="SVC-01-USER">
+      <data key="d0">User Service</data>
+      <data key="d1">frontend_gateway</data>
+      <data key="d2">0.85</data>
+      <data key="d3">8001</data>
+    </node>
+    <node id="SVC-02-ORDER">
+      <data key="d0">Order Service</data>
+      <data key="d1">core_business</data>
+      <data key="d2">0.95</data>
+      <data key="d3">8002</data>
+    </node>
+    <node id="SVC-03-INVENTORY">
+      <data key="d0">Inventory Service</data>
+      <data key="d1">fulfillment</data>
+      <data key="d2">0.8</data>
+      <data key="d3">8003</data>
+    </node>
+    <node id="SVC-04-PAYMENT">
+      <data key="d0">Payment Service</data>
+      <data key="d1">external_gateway</data>
+      <data key="d2">0.9</data>
+      <data key="d3">8004</data>
+    </node>
+    <node id="SVC-05-NOTIFICATION">
+      <data key="d0">Notification Service</data>
+      <data key="d1">auxiliary</data>
+      <data key="d2">0.5</data>
+      <data key="d3">8005</data>
+    </node>
+    <edge source="SVC-02-ORDER" target="SVC-01-USER">
+      <data key="d4">AUTH_VERIFY</data>
+      <data key="d5">True</data>
+    </edge>
+    <edge source="SVC-02-ORDER" target="SVC-03-INVENTORY">
+      <data key="d4">RESERVE_STOCK</data>
+      <data key="d5">True</data>
+    </edge>
+    <edge source="SVC-02-ORDER" target="SVC-04-PAYMENT">
+      <data key="d4">PROCESS_CHARGE</data>
+      <data key="d5">True</data>
+    </edge>
+    <edge source="SVC-05-NOTIFICATION" target="SVC-02-ORDER">
+      <data key="d4">ORDER_STATUS_POLL</data>
+      <data key="d5">False</data>
+    </edge>
+  </graph>
+</graphml>

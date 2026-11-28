@@ -1,0 +1,62 @@
+{
+  "agent_id": "agent-1-predictive-failure",
+  "version": "2.4.0",
+  "training_timestamp": "2026-11-14T21:01:20.142986",
+  "train_samples": 20000,
+  "test_samples": 5000,
+  "features": [
+    "cpu_utilization",
+    "ram_utilization",
+    "disk_utilization",
+    "api_latency_ms",
+    "network_latency_ms",
+    "packet_loss_pct",
+    "db_connections",
+    "db_pool_utilization",
+    "requests_per_minute",
+    "error_rate_pct",
+    "cpu_utilization_diff",
+    "ram_utilization_diff",
+    "api_latency_ms_diff",
+    "error_rate_pct_diff",
+    "cpu_ram_product",
+    "latency_error_ratio"
+  ],
+  "evaluation_metrics": {
+    "accuracy": 0.9652,
+    "precision": 0.9909,
+    "recall": 0.9171,
+    "f1_score": 0.9526,
+    "roc_auc": 0.9949,
+    "pr_auc": 0.9924,
+    "confusion_matrix": [
+      [
+        3077,
+        16
+      ],
+      [
+        158,
+        1749
+      ]
+    ]
+  },
+  "feature_importances": {
+    "cpu_utilization": 0.0601,
+    "ram_utilization": 0.1259,
+    "disk_utilization": 0.002,
+    "api_latency_ms": 0.0728,
+    "network_latency_ms": 0.0864,
+    "packet_loss_pct": 0.1574,
+    "db_connections": 0.0014,
+    "db_pool_utilization": 0.0096,
+    "requests_per_minute": 0.0103,
+    "error_rate_pct": 0.0957,
+    "cpu_utilization_diff": 0.019,
+    "ram_utilization_diff": 0.062,
+    "api_latency_ms_diff": 0.0365,
+    "error_rate_pct_diff": 0.0528,
+    "cpu_ram_product": 0.0741,
+    "latency_error_ratio": 0.1342
+  },
+  "supported_horizon": "30-minute advance forecast window supported by sustained trends"
+}

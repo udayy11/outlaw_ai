@@ -1,0 +1,60 @@
+# Python Virtual environments & Cache
+revive-agent-venv/
+venv/
+.venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Local databases & operational SQLite data
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+revive-agent/*.db
+
+# Node dependencies and build outputs
+node_modules/
+revive-frontend/node_modules/
+revive-frontend/dist/
+dist/
+build/
+.next/
+out/
+
+# Environment variables & secrets
+.env
+.env.local
+.env.*.local
+*.env
+
+# IDE & Editor files
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+.project
+.settings/
+
+# OS-specific files
+.DS_Store
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Temporary frame extracts, archives & logs
+bubble_frames/
+video_frames/
+stage_revive/
+*.zip
+*.tar.gz
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*

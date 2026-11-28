@@ -1,0 +1,78 @@
+{
+  "version": "1.0.0",
+  "description": "Outlaw AI Microservices Dependency Topology",
+  "services": [
+    {
+      "id": "SVC-01-USER",
+      "name": "User Service",
+      "tier": "frontend_gateway",
+      "criticality": 0.85,
+      "port": 8001,
+      "dependencies": []
+    },
+    {
+      "id": "SVC-02-ORDER",
+      "name": "Order Service",
+      "tier": "core_business",
+      "criticality": 0.95,
+      "port": 8002,
+      "dependencies": [
+        "SVC-01-USER",
+        "SVC-03-INVENTORY",
+        "SVC-04-PAYMENT"
+      ]
+    },
+    {
+      "id": "SVC-03-INVENTORY",
+      "name": "Inventory Service",
+      "tier": "fulfillment",
+      "criticality": 0.8,
+      "port": 8003,
+      "dependencies": []
+    },
+    {
+      "id": "SVC-04-PAYMENT",
+      "name": "Payment Service",
+      "tier": "external_gateway",
+      "criticality": 0.9,
+      "port": 8004,
+      "dependencies": []
+    },
+    {
+      "id": "SVC-05-NOTIFICATION",
+      "name": "Notification Service",
+      "tier": "auxiliary",
+      "criticality": 0.5,
+      "port": 8005,
+      "dependencies": [
+        "SVC-02-ORDER"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "source": "SVC-02-ORDER",
+      "target": "SVC-01-USER",
+      "type": "AUTH_VERIFY",
+      "sync": true
+    },
+    {
+      "source": "SVC-02-ORDER",
+      "target": "SVC-03-INVENTORY",
+      "type": "RESERVE_STOCK",
+      "sync": true
+    },
+    {
+      "source": "SVC-02-ORDER",
+      "target": "SVC-04-PAYMENT",
+      "type": "PROCESS_CHARGE",
+      "sync": true
+    },
+    {
+      "source": "SVC-05-NOTIFICATION",
+      "target": "SVC-02-ORDER",
+      "type": "ORDER_STATUS_POLL",
+      "sync": false
+    }
+  ]
+}

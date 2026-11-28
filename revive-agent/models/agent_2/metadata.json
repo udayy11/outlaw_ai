@@ -1,0 +1,17 @@
+{
+  "agent_id": "agent-2-root-cause",
+  "version": "2.4.0",
+  "training_timestamp": "2026-11-14T21:01:21.538397",
+  "indexed_incidents_count": 10,
+  "known_categories": [
+    "HIGH_API_LATENCY",
+    "HTTP_500_ERROR_SPIKE",
+    "SERVICE_INSTANCE_CRASH",
+    "CPU_OVERLOAD",
+    "MEMORY_LEAK_OOM",
+    "NETWORK_TIMEOUT",
+    "SUDDEN_TRAFFIC_SPIKE"
+  ],
+  "vocabulary_size": 137,
+  "status": "OPERATIONAL"
+}
